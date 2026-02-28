@@ -8,18 +8,18 @@ Install these plugins via **Manage Jenkins > Plugins > Available plugins**:
 
 | Plugin | Purpose |
 | --- | --- |
-| **Pipeline** | Core pipeline support (usually pre-installed) |
-| **P4 Plugin** | Perforce/Helix Core integration |
-| **Git plugin** | Git SCM integration |
-| **Credentials** | Credential storage (usually pre-installed) |
-| **Folders** | Organize jobs into folders with scoped credentials |
-| **Workspace Cleanup** | Clean workspaces after builds |
+| [**Pipeline**](https://plugins.jenkins.io/workflow-aggregator/) | Core pipeline support (usually pre-installed) |
+| [**P4 Plugin**](https://plugins.jenkins.io/p4/) | Perforce/Helix Core integration |
+| [**Git plugin**](https://plugins.jenkins.io/git/) | Git SCM integration |
+| [**Credentials**](https://plugins.jenkins.io/credentials/) | Credential storage (usually pre-installed) |
+| [**Folders**](https://plugins.jenkins.io/cloudbees-folder/) | Organize jobs into folders with scoped credentials |
+| [**Workspace Cleanup**](https://plugins.jenkins.io/ws-cleanup/) | Clean workspaces after builds |
 
 Optional plugins depending on which stages you use:
 
 | Plugin | Required for |
 | --- | --- |
-| **JUnit** | `test.ue5()`, `test.vs()` — test result publishing |
+| [**JUnit**](https://plugins.jenkins.io/junit/) | `test.ue5()`, `test.vs()` — test result publishing |
 
 ## Folder Structure
 
@@ -211,7 +211,7 @@ Make sure the Jenkins agent has write access to `C:\Jenkins\`.
 
 ### Access Control
 
-For a multi-student environment, use **Role-Based Access Control** (install the Role-based Authorization Strategy plugin) or **Matrix-based security**:
+For a multi-student environment, use **Role-Based Access Control** (install the [Role-based Authorization Strategy](https://plugins.jenkins.io/role-strategy/) plugin) or **Matrix-based security**:
 
 1. Go to **Manage Jenkins > Security**
 2. Under **Authorization**, select your strategy
