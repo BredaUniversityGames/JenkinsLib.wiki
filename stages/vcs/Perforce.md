@@ -33,12 +33,11 @@ stages {
 
 | Parameter | Default | Description |
 | --- | --- | --- |
-| `P4_CREDENTIAL` | _(empty)_ | Jenkins credential ID for Perforce |
+| `P4_CREDENTIAL` | _(empty)_ | **Required.** Jenkins credential ID for Perforce |
 | `P4_HOST` | `ssl:perforce.buas.nl:1666` | Perforce server host |
-| `P4_WORKSPACE` | _(empty)_ | Perforce workspace template name |
-| `P4_MAPPING` | _(empty)_ | Perforce depot view mapping (for depot source mode) |
+| `P4_WORKSPACE` | `jenkins-<JOB_NAME>` | Perforce workspace name (used as template if `P4_VIEW` is empty) |
+| `P4_VIEW` | _(empty)_ | Workspace view mapping — if set, overrides `P4_WORKSPACE` template (see [Sync Modes](#sync-modes)) |
 | `P4_FORCE_CLEAN` | `false` | Force a clean sync (re-downloads all files) |
-| `P4_USE_DEPOT_SOURCE` | `false` | Use depot mapping directly instead of workspace template |
 
 ## How It Works
 
@@ -50,8 +49,14 @@ stages {
 
 ### Sync Modes
 
-- **Workspace template** (`P4_USE_DEPOT_SOURCE = false`): Uses an existing workspace spec as a template. Workspace named `jenkins-<JOB_NAME>`. Simplest option.
-- **Depot source** (`P4_USE_DEPOT_SOURCE = true`): Uses the raw depot mapping from `P4_MAPPING`. Workspace named `jenkins-<JOB_NAME>-<NODE_NAME>`. No template needed.
+- **Workspace template** (default): Uses the existing Perforce workspace named in `P4_WORKSPACE` as a template. Simplest option — create the workspace once in P4V and the pipeline reuses its view mapping.
+- **View mapping** (`P4_VIEW` set): Defines the workspace view directly in the parameter. No existing workspace template needed. Format:
+
+  ```text
+  //depot/MyProject/... //${P4_WORKSPACE}/...
+  ```
+
+  Use `${P4_WORKSPACE}` as the client name in the right side of the mapping.
 
 ### Force Clean
 
@@ -63,18 +68,22 @@ When `P4_FORCE_CLEAN` is enabled, the sync discards all local files and re-downl
 
 ## Workspace Setup
 
-Create a Perforce workspace that maps the depot paths needed for the build.
+You have two options for configuring how the pipeline syncs your Perforce depot:
+
+### Option 1: Workspace Template (recommended)
+
+Create a Perforce workspace to use as a template. The pipeline will clone its view mapping.
 
 **In P4V:**
 
 1. Right-click an existing template workspace (e.g., `jenkins-TemplatePipeline`)
 2. Select **Create/Update Workspace from...**
-3. Name it `jenkins-<ProjectName>` (e.g., `jenkins-MyProject`)
+3. Name it to match `P4_WORKSPACE` (defaults to `jenkins-<JOB_NAME>`, e.g., `jenkins-MyProject`)
 4. Set **Root** to `C:\Jenkins\<JOB_NAME>`
 5. Set **View** to your project's depot path:
 
    ```text
-   //depot/MyProject/... //jenkins-MyProject/MyProject/...
+   //depot/MyProject/... //jenkins-MyProject/...
    ```
 
 **Via CLI:**
@@ -83,6 +92,16 @@ Create a Perforce workspace that maps the depot paths needed for the build.
 p4 client -t jenkins-TemplatePipeline jenkins-MyProject
 p4 client jenkins-MyProject  # edit root and view
 ```
+
+### Option 2: View Mapping
+
+Set `P4_VIEW` directly in the pipeline parameters — no workspace template needed:
+
+```text
+//depot/MyProject/... //${P4_WORKSPACE}/...
+```
+
+Use `${P4_WORKSPACE}` as the client name on the right side. The pipeline creates the workspace automatically.
 
 > **Tip:** Only map the folder containing your `.uproject` file. Mapping the entire depot wastes sync time and disk space.
 
