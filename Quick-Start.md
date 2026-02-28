@@ -46,15 +46,34 @@ Under the **Pipeline** section at the bottom of the job configuration page:
 
 1. Set **Definition** to `Pipeline script from SCM`
 2. Set **SCM** to `Perforce Software`
-3. Select your **Perforce Credentials** (see [Server Setup - Perforce Credentials](Server-Setup#perforce-credentials))
+3. Select your **Perforce Credentials** (see [Credentials - Perforce Credentials](Credentials#perforce-credentials))
 4. Set **Workspace behaviour** to `Manual (custom view)`
 5. Configure the workspace fields:
-   - **Workspace name**: your workspace name (e.g., `jenkins-MyProject`)
+   - **Workspace name**: leave the default (`jenkins-${NODE_NAME}-${JOB_NAME}-${EXECUTOR_NUMBER}`) — Jenkins will create this workspace on the Perforce server automatically. This workspace is only used to fetch the Jenkinsfile, not for the build itself.
    - **Options**: check `CLOBBER`
-   - **View Mappings**: your depot-to-workspace mapping (e.g., `//depot/MyProject/... //jenkins-MyProject/MyProject/...`)
+   - **View Mappings**: map the depot path containing your Jenkinsfile to the root of the workspace — use `${P4_CLIENT}` as the workspace client name, e.g.:
+
+     ```text
+     //depot/MyProject/... //${P4_CLIENT}/...
+     ```
+
 6. Under **Populate options**, select `Auto cleanup and sync` with **REPLACE** and **DELETE** checked, **QUIET** checked
 7. Leave **Script Path** as `Jenkinsfile`
-8. **Uncheck** **Lightweight checkout** (required for Perforce — Jenkins needs a full sync to find the Jenkinsfile)
+8. **Lightweight checkout** can be left enabled as long as the Jenkinsfile is at the root of the workspace (which the view mapping above ensures). Otherwise, uncheck it.
+
+### Multiple Jenkinsfiles
+
+You can create separate Jenkinsfiles for different tasks and point each Jenkins job at a different **Script Path**. For example:
+
+| Jenkinsfile | Script Path | Purpose |
+| --- | --- | --- |
+| `Jenkinsfile` | `Jenkinsfile` | Default build |
+| `Jenkinsfile.daily` | `Jenkinsfile.daily` | Nightly/daily build with full tests |
+| `Jenkinsfile.deploy` | `Jenkinsfile.deploy` | Build + deploy to Steam/itch.io |
+
+Each Jenkinsfile can include different stages — for example, a daily build might run tests that are too slow for every commit, while a deploy Jenkinsfile includes `deploy.steam()` but the default one does not.
+
+To use this, create multiple pipeline jobs in Jenkins (e.g., `MyGame-Build`, `MyGame-Nightly`, `MyGame-Deploy`), each pointing to the same repository but with a different **Script Path**.
 
 ## Step 4: First Run (Parameter Population)
 
