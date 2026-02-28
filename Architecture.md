@@ -45,7 +45,7 @@ Each method (e.g., `deploy.steam()`) creates an implementation class and registe
 ```groovy
 def steam(Map overrides = [:]) {
     def impl = new com.buas.deploy.Steam(this)
-    stages.registerModule(
+    ModuleRegistry.register(
         category: 'deploy',
         name: 'Steam',
         params: impl.pipelineParams(overrides),
@@ -152,7 +152,7 @@ Jenkins DSL calls (`bat`, `withCredentials`, `writeFile`, etc.) are accessed via
    ```groovy
    def slack(Map overrides = [:]) {
        def impl = new com.buas.notify.Slack(this)
-       stages.registerModule(
+       ModuleRegistry.register(
            category: 'notify',
            name: 'Slack',
            params: impl.pipelineParams(overrides),
