@@ -49,13 +49,13 @@ Pick one module from each category. Comment out what you don't need.
 
 **Build** (pick one)
 
-- [build.ue5()](stages/build/UE5) - Unreal Engine 5
-- [build.vs()](stages/build/VS) - Visual Studio / MSBuild
+- [build.ue5()](stages/build/Build-UE5) - Unreal Engine 5
+- [build.vs()](stages/build/Build-VS) - Visual Studio / MSBuild
 
 **Testing** (optional, must match build engine)
 
-- [test.ue5()](stages/test/UE5) - UE5 Automation Tests
-- [test.vs()](stages/test/VS) - CTest / GoogleTest
+- [test.ue5()](stages/test/Test-UE5) - UE5 Automation Tests
+- [test.vs()](stages/test/Test-VS) - CTest / GoogleTest
 
 **Deployment** (optional, any combination)
 
