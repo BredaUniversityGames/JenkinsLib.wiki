@@ -27,7 +27,7 @@ stages {
 
 - **Plugin**: [P4 Plugin](https://plugins.jenkins.io/p4/)
 - **Credential**: Perforce Password or Ticket credential in Jenkins (see [Server Setup - Perforce Credentials](../Server-Setup#perforce-credentials))
-- **Workspace**: A Perforce workspace template or depot mapping (see [Server Setup - Perforce Workspace Setup](../Server-Setup#perforce-workspace-setup))
+- **Workspace**: A Perforce workspace template or depot mapping (see [Workspace Setup](#workspace-setup) below)
 
 ## Parameters
 
@@ -60,6 +60,31 @@ When `P4_FORCE_CLEAN` is enabled, the sync discards all local files and re-downl
 - You suspect corrupted local files
 - Build artifacts are interfering with the sync
 - You want a guaranteed clean state
+
+## Workspace Setup
+
+Create a Perforce workspace that maps the depot paths needed for the build.
+
+**In P4V:**
+
+1. Right-click an existing template workspace (e.g., `jenkins-TemplatePipeline`)
+2. Select **Create/Update Workspace from...**
+3. Name it `jenkins-<ProjectName>` (e.g., `jenkins-MyProject`)
+4. Set **Root** to `C:\Jenkins\<JOB_NAME>`
+5. Set **View** to your project's depot path:
+
+   ```text
+   //depot/MyProject/... //jenkins-MyProject/MyProject/...
+   ```
+
+**Via CLI:**
+
+```sh
+p4 client -t jenkins-TemplatePipeline jenkins-MyProject
+p4 client jenkins-MyProject  # edit root and view
+```
+
+> **Tip:** Only map the folder containing your `.uproject` file. Mapping the entire depot wastes sync time and disk space.
 
 ## Direct-Use Methods
 

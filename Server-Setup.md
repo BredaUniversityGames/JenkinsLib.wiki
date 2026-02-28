@@ -61,45 +61,108 @@ JenkinsLib pipelines expect a Windows build agent.
 ### Requirements
 
 - Windows 10/11 or Windows Server
-- Node label: `Windows` (the pipeline uses `node('Windows')`)
+- Node label: `Windows` (the pipeline uses `node('Windows')` — see [Setting the Node Label](#setting-the-node-label) below)
 - Tools installed on the agent:
-  - Perforce CLI (`p4.exe`) if using `vcs.perforce()`
-  - UE5 engine if using `build.ue5()`
-  - MSBuild/Visual Studio if using `build.vs()`
-  - SteamCMD if using `deploy.steam()`
-  - Butler if using `deploy.itch()`
-  - Python 3 if using `deploy.gdrive()` or `build.ue5()` with `MATCH_BUILD_ID`
-  - BuildPatchTool if using `deploy.epic()`
-  - sentry-cli if using `symbols.sentry()`
+  - [Perforce CLI (`p4.exe`)](https://www.perforce.com/downloads/helix-command-line-client-p4) if using `vcs.perforce()`
+  - [Unreal Engine 5](https://www.unrealengine.com/download) if using `build.ue5()`
+  - [Visual Studio](https://visualstudio.microsoft.com/downloads/) / MSBuild if using `build.vs()`
+  - [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD#Downloading_SteamCMD) if using `deploy.steam()`
+  - [Butler](https://itch.io/docs/butler/installing.html) if using `deploy.itch()`
+  - [Python 3](https://www.python.org/downloads/) if using `deploy.gdrive()` or `build.ue5()` with `MATCH_BUILD_ID`
+  - [BuildPatchTool](https://dev.epicgames.com/documentation/en-us/epic-games-store/buildpatch-tool-instructions-for-epic-games-store) if using `deploy.epic()`
+  - [sentry-cli](https://docs.sentry.io/cli/installation/) if using `symbols.sentry()`
+
+### Setting the Node Label
+
+The pipeline runs on a node with the label `Windows`. You must assign this label to your build agent.
+
+**For a new agent:**
+
+1. Go to **Manage Jenkins > Nodes > New Node**
+2. Enter a name (e.g., `build-agent-01`), select **Permanent Agent**, click **Create**
+3. In the **Labels** field, enter `Windows`
+4. Configure the remaining fields (remote root directory, launch method, etc.)
+5. Click **Save**
+
+**For an existing agent:**
+
+1. Go to **Manage Jenkins > Nodes**
+2. Click the agent name
+3. Click **Configure** in the left sidebar
+4. Add `Windows` to the **Labels** field (space-separated if there are other labels)
+5. Click **Save**
+
+> **Tip:** The built-in controller node can also have labels. Go to **Manage Jenkins > Nodes > Built-In Node > Configure** and add `Windows` to the labels. This is useful for single-machine setups but not recommended for production — use a dedicated agent instead.
 
 ### Workspace Path
 
-The pipeline uses a fixed workspace path: `C:\Jenkins\<JOB_NAME>`. This ensures workspace reuse between builds for faster incremental syncs.
+The pipeline uses a fixed workspace path: `C:\Jenkins\<JOB_NAME>`. This is hardcoded in `vars/stages.groovy` and overrides Jenkins' default workspace. It ensures workspace reuse between builds for faster incremental syncs (especially for Perforce, where only changed files are synced).
 
-Make sure the Jenkins agent has write access to `C:\Jenkins\`.
+This path is not configurable through Jenkins — it is set by the pipeline itself. The only requirement is that the Jenkins agent has write access to `C:\Jenkins\`.
 
 ## Security Configuration
 
 ### Access Control
 
-For a multi-student environment, use **Role-Based Access Control** (install the [Role-based Authorization Strategy](https://plugins.jenkins.io/role-strategy/) plugin) or **Matrix-based security**:
+For a multi-student environment, use one of these authorization strategies:
+
+#### Option 1: Project-based Matrix Authorization (built-in)
+
+This is included with Jenkins by default (via the [Matrix Authorization Strategy](https://plugins.jenkins.io/matrix-auth/) plugin, usually pre-installed).
 
 1. Go to **Manage Jenkins > Security**
-2. Under **Authorization**, select your strategy
-3. Configure so that:
-   - Admins have full access
-   - Students can only view/build jobs in their own folder
-   - Students cannot access **Manage Jenkins** or **Credentials** at the top level
+2. Under **Authorization**, select **Project-based Matrix Authorization Strategy**
+3. Add your admin user and grant **Administer** permissions
+4. Add an `Authenticated Users` entry with minimal global permissions:
+   - **Overall**: Read
+   - **Job**: none at the global level (permissions are set per-folder)
+5. Click **Save**
 
-### Per-Folder Permissions
+**Then configure per-folder permissions:**
 
-With the Folders plugin + Role-based Authorization:
+1. Navigate to a team's folder (e.g., `Team-Alpha`)
+2. Click **Configure**
+3. Under **Properties**, check **Enable project-based security**
+4. Add the team members and grant:
+   - **Job**: Build, Cancel, Read
+   - **Run**: Replay, Update
+   - **SCM**: Tag
+5. Click **Save**
 
-1. Create a role per team (e.g., `team-alpha-developer`)
-2. Grant the role:
-   - `Job/Build`, `Job/Read`, `Job/Cancel` within their folder
-   - No access to other folders or global settings
-3. Assign students to their team's role
+Repeat for each team folder. Students will only see folders where they have been explicitly granted access.
+
+#### Option 2: Role-based Authorization (plugin)
+
+Install the [Role-based Authorization Strategy](https://plugins.jenkins.io/role-strategy/) plugin for a more structured approach.
+
+1. Go to **Manage Jenkins > Security**
+2. Under **Authorization**, select **Role-Based Strategy**
+3. Click **Save**
+4. Go to **Manage Jenkins > System**
+5. Check **Restrict project naming**
+6. Select **Role-Based Strategy**
+7. Click **Save**
+
+This prevents users from creating projects outside the naming patterns defined in their roles.
+
+**Create roles:**
+
+1. Go to **Manage Jenkins > Manage and Assign Roles > Manage Roles**
+2. Under **Global roles**, create:
+   - `admin` — grant **Overall: Administer** (implies all other permissions)
+   - `viewer` — grant only **Overall: Read**
+3. Under **Item roles**, create a role per team:
+   - Role name: `team-alpha`
+   - Pattern: `Team-Alpha/.*` (matches all jobs inside the Team-Alpha folder)
+   - Grant: **Job**: Build, Cancel, Read; **Run**: Replay, Update
+4. Click **Save**
+
+**Assign roles:**
+
+1. Go to **Manage Jenkins > Manage and Assign Roles > Assign Roles**
+2. Under **Global roles**, assign `admin` to administrators and `viewer` to all students
+3. Under **Item roles**, assign each student to their team's role
+4. Click **Save**
 
 This ensures:
 - Students can only see and run their own team's jobs
@@ -113,41 +176,6 @@ This ensures:
 - [ ] Students don't have access to **Manage Jenkins > Credentials**
 - [ ] Perforce tickets are per-team (not a shared service account, unless intentional)
 - [ ] Global credentials (if any) contain only shared, non-sensitive items
-
-## Perforce Workspace Setup
-
-### Creating a Workspace for a Project
-
-Create a Perforce workspace that maps the depot paths needed for the build.
-
-**In P4V:**
-
-1. Right-click an existing template workspace (e.g., `jenkins-TemplatePipeline`)
-2. Select **Create/Update Workspace from...**
-3. Name it `jenkins-<ProjectName>` (e.g., `jenkins-MyProject`)
-4. Set **Root** to `C:\Jenkins\<JOB_NAME>`
-5. Set **View** to your project's depot path:
-
-   ```
-   //depot/MyProject/... //jenkins-MyProject/MyProject/...
-   ```
-
-**Via CLI:**
-
-```sh
-p4 client -t jenkins-TemplatePipeline jenkins-MyProject
-p4 client jenkins-MyProject  # edit root and view
-```
-
-> **Tip:** Only map the folder containing your `.uproject` file. Mapping the entire depot wastes sync time and disk space.
-
-### Workspace Template vs Depot Source
-
-The `vcs.perforce()` stage supports two sync modes:
-
-- **Workspace template** (`P4_USE_DEPOT_SOURCE = false`): Uses an existing workspace spec as a template. Jenkins creates a workspace named `jenkins-<JOB_NAME>` based on `P4_WORKSPACE`. Simplest option.
-
-- **Depot source** (`P4_USE_DEPOT_SOURCE = true`): Uses the raw depot mapping from `P4_MAPPING` directly. Jenkins creates a workspace named `jenkins-<JOB_NAME>-<NODE_NAME>`. More flexible, no template workspace needed.
 
 ## Recommended Configuration
 
@@ -176,9 +204,6 @@ Configure per-job under job configuration:
 
 | Issue                                     | Solution                                                                                                                     |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| "Trust not established"                   | Server uses SSL and agent hasn't trusted the fingerprint. See [Trusting the SSL Fingerprint](Credentials#trusting-the-ssl-fingerprint). |
-| "Client 'xxx' unknown"                    | Workspace name in `P4_WORKSPACE` doesn't match an existing workspace. Check name in P4V.                                     |
-| Sync takes too long                       | View mapping is too broad. Narrow to only folders needed for building.                                                       |
-| "File(s) up-to-date"                      | Normal — nothing changed since last sync.                                                                                    |
 | Students can see other teams' credentials | Credentials are stored globally. Move them to folder-scoped credentials.                                                     |
+| "Trust not established"                   | Server uses SSL and agent hasn't trusted the fingerprint. See [Trusting the SSL Fingerprint](Credentials#trusting-the-ssl-fingerprint). |
 | Ticket expired                            | Re-run `p4 login -p` to generate a new ticket and update the credential in Jenkins.                                          |
