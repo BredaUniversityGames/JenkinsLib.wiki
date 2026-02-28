@@ -35,7 +35,8 @@ stages {
 ### Getting Started
 
 - [Quick Start](Quick-Start) - Set up your first pipeline in 5 minutes
-- [Server Setup](Server-Setup) - Jenkins server administration (plugins, security, credentials)
+- [Server Setup](Server-Setup) - Jenkins server administration (plugins, security, agents)
+- [Credentials](Credentials) - Perforce tickets, Git PATs, SSH keys, GitHub Apps
 
 ### Stage Reference
 
