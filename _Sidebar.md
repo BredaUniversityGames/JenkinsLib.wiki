@@ -37,7 +37,7 @@
 
 **Notifications**
 
-- [discord.notify()](Discord)
+- [discord.alert()](Discord)
 
 **Reference**
 

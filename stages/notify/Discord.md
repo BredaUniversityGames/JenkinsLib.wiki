@@ -1,4 +1,4 @@
-# discord.notify()
+# discord.alert()
 
 Sends build status notifications, test reports, and review notifications to a Discord channel via webhooks.
 
@@ -10,7 +10,7 @@ stages {
     ue5.build()
     ue5.test()
     steam.deploy()
-    discord.notify()
+    discord.alert()
 }
 ```
 

@@ -9,7 +9,7 @@ stages {
     perforce.sync()
     ue5.build()
     swarm.review()
-    discord.notify()
+    discord.alert()
 }
 ```
 

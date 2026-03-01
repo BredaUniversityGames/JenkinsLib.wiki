@@ -13,7 +13,7 @@ stages {
     ue5.test()
     steam.deploy()
     itch.deploy()
-    discord.notify()
+    discord.alert()
 }
 ```
 
@@ -24,7 +24,7 @@ stages {
     perforce.sync(P4_HOST: 'ssl:custom.host:1666')
     ue5.build(UE5_BUILD_CONFIG: 'Shipping')
     steam.deploy()
-    discord.notify()
+    discord.alert()
 }
 ```
 
@@ -72,7 +72,7 @@ Pick one module from each category. Comment out what you don't need.
 
 **Notifications** (optional)
 
-- [discord.notify()](stages/notify/Discord) - Discord webhooks
+- [discord.alert()](stages/notify/Discord) - Discord webhooks
 
 ### Reference
 

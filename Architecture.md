@@ -16,7 +16,7 @@ Each tool has its own `vars/` script with implementation classes in `src/com/bua
 | `epic.groovy` | `epic.deploy()` | Epic Games Store deployment |
 | `swarm.groovy` | `swarm.review()` | Helix Swarm code reviews |
 | `sentry.groovy` | `sentry.upload()` | Sentry debug symbols |
-| `discord.groovy` | `discord.notify()` | Discord notifications |
+| `discord.groovy` | `discord.alert()` | Discord notifications |
 | `stages.groovy` | `stages { ... }` | Pipeline orchestrator |
 
 Utilities:
@@ -39,7 +39,7 @@ stages {
     perforce.sync()
     ue5.build()
     steam.deploy()
-    discord.notify()
+    discord.alert()
 }
 ```
 
@@ -77,7 +77,7 @@ perforce.sync()  → sets ctx.revision, ctx.changelist, ctx.vcsType
 ue5.build()      → sets ctx.buildConfig, ctx.buildPlatform, ctx.engineRoot
 ue5.test()       → sets ctx.testResults
 steam.deploy()   → reads ctx.outputDir, ctx.buildPlatform
-discord.notify() → reads ctx.revision, ctx.buildConfig, ctx.testResults
+discord.alert() → reads ctx.revision, ctx.buildConfig, ctx.testResults
 ```
 
 ## Design Principles
@@ -153,7 +153,7 @@ Jenkins DSL calls (`bat`, `withCredentials`, `writeFile`, etc.) are accessed via
 2. **Create a `vars/slack.groovy` script**:
 
    ```groovy
-   def notify(Map overrides = [:]) {
+   def alert(Map overrides = [:]) {
        def impl = new com.buas.notify.Slack(this)
        ModuleRegistry.register(
            category: 'notify',
@@ -171,14 +171,14 @@ Jenkins DSL calls (`bat`, `withCredentials`, `writeFile`, etc.) are accessed via
    stages {
        perforce.sync()
        ue5.build()
-       discord.notify()
-       slack.notify()
+       discord.alert()
+       slack.alert()
    }
    ```
 
 ## Groups System (Swarm/Discord Integration)
 
-The `swarm.review()` and `discord.notify()` modules use a JSON groups format for managing team participants and Discord mentions:
+The `swarm.review()` and `discord.alert()` modules use a JSON groups format for managing team participants and Discord mentions:
 
 ```json
 {

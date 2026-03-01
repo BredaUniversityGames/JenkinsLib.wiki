@@ -9,7 +9,7 @@ stages {
     perforce.sync()
     ue5.build()
     gdrive.deploy()
-    discord.notify()
+    discord.alert()
 }
 ```
 

@@ -9,7 +9,7 @@ stages {
     perforce.sync()
     ue5.build()
     sentry.upload()
-    discord.notify()
+    discord.alert()
 }
 ```
 
