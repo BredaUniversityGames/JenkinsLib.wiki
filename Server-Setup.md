@@ -6,14 +6,15 @@ Administration guide for setting up and configuring a Jenkins server for BUAS ga
 
 Install these plugins via **Manage Jenkins > Plugins > Available plugins**:
 
-| Plugin                                                          | Purpose                                            |
-| --------------------------------------------------------------- | -------------------------------------------------- |
-| [**Pipeline**](https://plugins.jenkins.io/workflow-aggregator/) | Core pipeline support (usually pre-installed)      |
-| [**P4**](https://plugins.jenkins.io/p4/)                        | Perforce/Helix Core integration                    |
-| [**Git**](https://plugins.jenkins.io/git/)                      | Git SCM integration                                |
-| [**Credentials**](https://plugins.jenkins.io/credentials/)      | Credential storage (usually pre-installed)         |
-| [**Folders**](https://plugins.jenkins.io/cloudbees-folder/)     | Organize jobs into folders with scoped credentials |
-| [**Workspace Cleanup**](https://plugins.jenkins.io/ws-cleanup/) | Clean workspaces after builds                      |
+| Plugin                                                                    | Purpose                                            |
+| ------------------------------------------------------------------------- | -------------------------------------------------- |
+| [**Pipeline**](https://plugins.jenkins.io/workflow-aggregator/)           | Core pipeline support (usually pre-installed)      |
+| [**P4**](https://plugins.jenkins.io/p4/)                                  | Perforce/Helix Core integration                    |
+| [**Git**](https://plugins.jenkins.io/git/)                                | Git SCM integration                                |
+| [**Credentials**](https://plugins.jenkins.io/credentials/)                | Credential storage (usually pre-installed)         |
+| [**Folders**](https://plugins.jenkins.io/cloudbees-folder/)               | Organize jobs into folders with scoped credentials |
+| [**Workspace Cleanup**](https://plugins.jenkins.io/ws-cleanup/)           | Clean workspaces after builds                      |
+| [**Lockable Resources**](https://plugins.jenkins.io/lockable-resources/) | Prevents concurrent UE5 builds on the same node   |
 
 Optional plugins depending on which stages you use:
 
@@ -92,7 +93,6 @@ JenkinsLib pipelines expect a Windows build agent.
   - [Visual Studio](https://visualstudio.microsoft.com/downloads/) / MSBuild if using `vs.build()`
   - [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD#Downloading_SteamCMD) if using `steam.deploy()`
   - [Butler](https://itch.io/docs/butler/installing.html) if using `itch.deploy()`
-  - [Python 3](https://www.python.org/downloads/) if using `gdrive.deploy()` or `ue5.build()` with `UE5_MATCH_BUILD_ID`
   - [BuildPatchTool](https://dev.epicgames.com/documentation/en-us/epic-games-store/buildpatch-tool-instructions-for-epic-games-store) if using `epic.deploy()`
   - [sentry-cli](https://docs.sentry.io/cli/installation/) if using `sentry.upload()`
 
