@@ -25,7 +25,7 @@ Optional plugins depending on which stages you use:
 
 Use Jenkins Folders to isolate student teams. Each folder gets its own credential store, preventing teams from accessing each other's credentials.
 
-```
+```txt
 Jenkins
 ├── Team-Alpha/              (Folder)
 │   ├── Credentials          (only visible to Team-Alpha jobs)
@@ -68,7 +68,7 @@ JenkinsLib pipelines expect a Windows build agent.
   - [Visual Studio](https://visualstudio.microsoft.com/downloads/) / MSBuild if using `vs.build()`
   - [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD#Downloading_SteamCMD) if using `steam.deploy()`
   - [Butler](https://itch.io/docs/butler/installing.html) if using `itch.deploy()`
-  - [Python 3](https://www.python.org/downloads/) if using `gdrive.deploy()` or `ue5.build()` with `MATCH_BUILD_ID`
+  - [Python 3](https://www.python.org/downloads/) if using `gdrive.deploy()` or `ue5.build()` with `UE5_MATCH_BUILD_ID`
   - [BuildPatchTool](https://dev.epicgames.com/documentation/en-us/epic-games-store/buildpatch-tool-instructions-for-epic-games-store) if using `epic.deploy()`
   - [sentry-cli](https://docs.sentry.io/cli/installation/) if using `sentry.upload()`
 
@@ -93,6 +93,14 @@ The pipeline runs on a node with the label `Windows`. You must assign this label
 5. Click **Save**
 
 > **Tip:** The built-in controller node can also have labels. Go to **Manage Jenkins > Nodes > Built-In Node > Configure** and add `Windows` to the labels. This is useful for single-machine setups but not recommended for production — use a dedicated agent instead.
+
+### Environment Variables
+
+Configure these environment variables on each build agent under **Manage Jenkins > Nodes > (node) > Configure > Node Properties > Environment variables**:
+
+| Variable          | Example   | Description                                                                                                                                                                               |
+| ----------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `UE5_ENGINE_ROOT` | `C:\Epic` | Parent directory containing UE5 installations (e.g. `UE_5.3`, `UE_5.4`). Required for `ue5.build()`. The pipeline auto-detects installed versions and presents them as a build parameter. |
 
 ### Workspace Path
 
@@ -165,6 +173,7 @@ This prevents users from creating projects outside the naming patterns defined i
 4. Click **Save**
 
 This ensures:
+
 - Students can only see and run their own team's jobs
 - Students cannot view or use other teams' credentials
 - Students cannot modify Jenkins system settings
@@ -202,8 +211,8 @@ Configure per-job under job configuration:
 
 ## Troubleshooting
 
-| Issue                                     | Solution                                                                                                                     |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Students can see other teams' credentials | Credentials are stored globally. Move them to folder-scoped credentials.                                                     |
+| Issue                                     | Solution                                                                                                                                |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Students can see other teams' credentials | Credentials are stored globally. Move them to folder-scoped credentials.                                                                |
 | "Trust not established"                   | Server uses SSL and agent hasn't trusted the fingerprint. See [Trusting the SSL Fingerprint](Credentials#trusting-the-ssl-fingerprint). |
-| Ticket expired                            | Re-run `p4 login -p` to generate a new ticket and update the credential in Jenkins.                                          |
+| Ticket expired                            | Re-run `p4 login -p` to generate a new ticket and update the credential in Jenkins.                                                     |

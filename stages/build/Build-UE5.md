@@ -18,7 +18,7 @@ With overrides:
 stages {
     perforce.sync()
     ue5.build(
-        BUILD_CONFIG: 'Shipping',
+        UE5_BUILD_CONFIG: 'Shipping',
         UE5_BUILD_METHOD_CHOICES: ['Precompiled', 'Blueprint']
     )
     // ...
@@ -35,13 +35,13 @@ stages {
 | Parameter | Default | Description |
 | --- | --- | --- |
 | `UE5_BUILD_METHOD` | `Blueprint` | Build method: `Blueprint`, `Precompiled`, or `Custom` |
-| `UE5_ENGINE_ROOT` | _(empty)_ | Path to UE5 engine root (e.g., `C:\UE_5.3`) |
+| `UE5_ENGINE_VERSION` | _(auto-detected)_ | Engine version (e.g., `5.3`). Auto-detected from `UE5_ENGINE_ROOT` env var. |
 | `UE5_PROJECT_PATH` | _(empty)_ | Absolute path to `.uproject` file |
 | `UE5_PROJECT_NAME` | _(empty)_ | Project name (without extension) |
 | `UE5_CUSTOM_FLAGS` | `-Cook -Allmaps -Build -Stage -Pak -Rocket -Prereqs -Package` | Custom RunUAT flags (only for Custom method) |
-| `BUILD_CONFIG` | `Development` | Build configuration (`Development`, `Shipping`, `DebugGame`, `Debug`, `Test`) |
-| `BUILD_PLATFORM` | `Win64` | Target platform (`Win64`, `Linux`, `PS5`) |
-| `MATCH_BUILD_ID` | `false` | Run MatchBuildID.py before build (for precompiled engines with plugins) |
+| `UE5_BUILD_CONFIG` | `Development` | Build configuration (`Development`, `Shipping`, `DebugGame`, `Debug`, `Test`) |
+| `UE5_BUILD_PLATFORM` | `Win64` | Target platform (`Win64`, `Linux`, `PS5`) |
+| `UE5_MATCH_BUILD_ID` | `false` | Run MatchBuildID.py before build (for precompiled engines with plugins) |
 
 ## Build Methods
 
@@ -80,6 +80,6 @@ These methods are available on the `ue5` object:
 | Issue | Solution |
 | --- | --- |
 | "Unknown UE5 build method" | Check `UE5_BUILD_METHOD` is one of: Blueprint, Precompiled, Custom |
-| Build fails with precompiled engine | Try enabling `MATCH_BUILD_ID` to sync build IDs |
-| Missing engine path | Set `UE5_ENGINE_ROOT` to the engine installation root (the folder containing `Build/BatchFiles/`) |
+| Build fails with precompiled engine | Try enabling `UE5_MATCH_BUILD_ID` to sync build IDs |
+| Missing engine version | Set `UE5_ENGINE_ROOT` env var on the Jenkins node to the directory containing engine installations |
 | Cook errors | Ensure all content is saved and there are no broken references |
