@@ -7,9 +7,7 @@ Set up a Jenkins pipeline for your project in 5 steps.
 Copy the root `Jenkinsfile` from this repository into the root of your project repository. Uncomment the modules you need:
 
 ```groovy
-library identifier: 'JenkinsLib@main',
-    retriever: modernSCM([$class: 'GitSCMSource',
-        remote: 'https://github.com/BredaUniversityGames/JenkinsLib'])
+@Library('JenkinsLib') _
 
 stages {
     perforce.sync()
