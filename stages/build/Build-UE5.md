@@ -40,7 +40,9 @@ stages {
 | `UE5_CUSTOM_FLAGS` | `-Cook -Allmaps -Build -Stage -Pak -Rocket -Prereqs -Package` | Custom RunUAT flags (only for Custom method) |
 | `UE5_BUILD_CONFIG` | `Development` | Build configuration (`Development`, `Shipping`, `DebugGame`, `Debug`, `Test`) |
 | `UE5_BUILD_PLATFORM` | `Win64` | Target platform (`Win64`, `Linux`, `PS5`) |
-| `UE5_MATCH_BUILD_ID` | `false` | Run MatchBuildID.py before build (for precompiled engines with plugins) |
+| `UE5_MATCH_BUILD_ID` | `false` | Patch project plugin BuildIds to match the engine (required for precompiled engines) |
+
+> **Note — `UE5_MATCH_BUILD_ID`:** Unreal Engine embeds a unique BuildId in every compiled `.modules` file. When you use a precompiled engine, the engine's plugins already have a fixed BuildId. If your project contains its own compiled plugins, their BuildId will differ, and UE will refuse to load them due to the mismatch. Enabling this option copies the engine's BuildId into all project plugin `.modules` files before the build so they are treated as compatible. See [Versioning of Binaries](https://docs.unrealengine.com/4.27/en-US/ProductionPipelines/BuildTools/UnrealBuildTool/VersioningofBinaries) in the UE documentation.
 
 ## Build Methods
 
@@ -58,7 +60,7 @@ Uses the flags specified in `UE5_CUSTOM_FLAGS`. Use this when Blueprint or Preco
 
 ## How It Works
 
-1. Optionally runs `MatchBuildID.py` to sync build IDs between engine and project plugins
+1. Optionally patches project plugin BuildIds to match the engine
 2. Runs `RunUAT.bat BuildCookRun` with the appropriate flags for the selected method
 3. Archives the build output to `ctx.outputDir`
 4. Sets `ctx.buildConfig`, `ctx.buildPlatform`, `ctx.engineRoot`, `ctx.projectPath`, `ctx.buildEngine` for downstream stages
