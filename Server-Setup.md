@@ -21,6 +21,30 @@ Optional plugins depending on which stages you use:
 | ---------------------------------------------- | -------------------------------------------------- |
 | [**JUnit**](https://plugins.jenkins.io/junit/) | `ue5.test()`, `vs.test()` — test result publishing |
 
+## Shared Library
+
+JenkinsLib must be configured as a **Global Pipeline Library** so it is trusted and can auto-detect installed tools (e.g. UE5 engine versions).
+
+1. Go to **Manage Jenkins > System**
+2. Scroll to **Global Trusted Pipeline Libraries** and click **Add**
+3. Configure:
+   - **Name**: `JenkinsLib` — identifier used in `@Library('JenkinsLib')` in Jenkinsfiles
+   - **Default version**: `main` (or `dev` for testing) — the branch, tag, or commit to use
+   - **Load implicitly**: unchecked — pipelines must explicitly load the library with `@Library`
+   - **Allow default version to be overridden**: checked — lets Jenkinsfiles specify a different branch/tag
+   - **Include @Library changes in job recent changes**: checked — shows library changes in build history
+   - **Cache fetched versions on controller for quick retrieval**: checked — avoids re-fetching from Git on every build
+     - **Cache refresh time in minutes**: `1440` (1 day)
+     - **Versions to exclude**: `dev` (exclude branches under active development from caching)
+   - **Retrieval method**: **Modern SCM**
+   - **Source Code Management**: **Git**
+   - **Project Repository**: `https://github.com/BredaUniversityGames/JenkinsLib`
+   - **Credentials**: leave empty for public repositories, or select a credential for private ones
+   - All other settings (Behaviors, Library Path) can be left at their defaults
+4. Click **Save**
+
+> **Important:** Libraries configured here run as trusted code outside the Groovy sandbox. This is required for features like auto-detecting installed UE5 engine versions. Do not add untrusted repositories as global libraries.
+
 ## Folder Structure
 
 Use Jenkins Folders to isolate student teams. Each folder gets its own credential store, preventing teams from accessing each other's credentials.
