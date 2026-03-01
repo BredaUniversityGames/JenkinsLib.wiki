@@ -126,10 +126,10 @@ Jenkins DSL calls (`bat`, `withCredentials`, `writeFile`, etc.) are accessed via
 
 ### Example: Adding a Slack Notification Channel
 
-1. **Create the implementation class** at `src/com/buas/notify/Slack.groovy`:
+1. **Create the implementation class** at `src/com/buas/alert/Slack.groovy`:
 
    ```groovy
-   package com.buas.notify
+   package com.buas.alert
 
    class Slack implements Serializable {
        def steps
@@ -154,12 +154,12 @@ Jenkins DSL calls (`bat`, `withCredentials`, `writeFile`, etc.) are accessed via
 
    ```groovy
    def alert(Map overrides = [:]) {
-       def impl = new com.buas.notify.Slack(this)
+       def impl = new com.buas.alert.Slack(this)
        ModuleRegistry.register(
-           category: 'notify',
+           category: 'alert',
            name: 'Slack',
            params: impl.pipelineParams(overrides),
-           notify: { status, params, ctx -> impl.executeNotify(status, params, ctx) },
+           alert: { status, params, ctx -> impl.executeNotify(status, params, ctx) },
            hasCleanup: false
        )
    }
