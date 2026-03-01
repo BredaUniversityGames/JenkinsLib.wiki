@@ -28,15 +28,28 @@ stages {
 
 ## Credential Setup
 
+### Creating a Google Cloud Project
+
+1. Go to [Google Cloud Console](https://console.cloud.google.com/) and sign in with your Google account
+2. Click the project dropdown at the top of the page (next to "Google Cloud") and click **New Project**
+3. Enter a project name (e.g., `MyGame-Jenkins`), leave **Organization** and **Location** as "No organization", and click **Create** (no billing account is required)
+4. Make sure your new project is selected in the project dropdown
+
+### Enabling the Google Drive API
+
+1. Go to **APIs & Services > Library** (or search "Drive API" in the top search bar)
+2. Find **Google Drive API** and click **Enable**
+
 ### Creating a Service Account
 
-1. Go to [Google Cloud Console](https://console.cloud.google.com/)
-2. Create a project (or use an existing one)
-3. Enable the **Google Drive API**
-4. Go to **IAM & Admin > Service Accounts**
-5. Create a service account
-6. Create a JSON key for the service account — download the file
-7. Share your Google Drive folder with the service account email (e.g., `myservice@myproject.iam.gserviceaccount.com`) with **Editor** permissions
+1. Go to **IAM & Admin > Service Accounts**
+2. Click **Create Service Account**
+3. Enter a name (e.g., `jenkins-uploader`) — the email will be generated automatically
+4. Click **Done** (no roles or permissions needed)
+5. Click on the newly created service account to open it
+6. Go to the **Keys** tab, click **Add Key > Create new key**
+7. Select **JSON** and click **Create** — the key file will download automatically
+8. Open Google Drive, right-click your target folder, click **Share**, and add the service account email (e.g., `jenkins-uploader@mygame-jenkins.iam.gserviceaccount.com`) with **Editor** access
 
 ### Adding to Jenkins
 
