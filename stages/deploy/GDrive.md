@@ -15,7 +15,6 @@ stages {
 
 ## Prerequisites
 
-- Python 3 installed on the build agent
 - A Google Cloud service account with Drive API access
 - Service account JSON key file stored as a Jenkins credential
 - A Google Drive folder shared with the service account email
@@ -24,9 +23,8 @@ stages {
 
 | Parameter | Default | Description |
 | --- | --- | --- |
-| `GDRIVE_CREDENTIALS_ID` | _(empty)_ | Jenkins credential ID for GDrive service account JSON file |
+| `GDRIVE_CREDENTIALS_ID` | _(empty)_ | GDrive service account file (dropdown — Secret file credentials) |
 | `GDRIVE_FOLDER_ID` | _(empty)_ | Google Drive parent folder ID |
-| `GDRIVE_CHUNK_MULTIPLIER` | `16` | Upload chunk size multiplier (higher = faster but more memory) |
 
 ## Credential Setup
 
@@ -48,19 +46,18 @@ stages {
 4. **File**: upload the service account JSON key
 5. **ID**: e.g., `gdrive-myproject`
 
-## How It Works
-
-1. Zips the platform-specific build output
-2. Uploads the zip to Google Drive using the `GoogleDriveUpload.py` script
-3. Uses resumable uploads for reliability with large files
-4. The `GDRIVE_CHUNK_MULTIPLIER` controls upload chunk size — increase for faster uploads on good connections, decrease if you see memory issues
-
 ## Finding the Folder ID
 
 The folder ID is the last part of the Google Drive folder URL:
 
-```
+```txt
 https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOpQrStUvWxYz
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        This is the folder ID
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                          This is the folder ID
 ```
+
+## How It Works
+
+1. Zips the platform-specific build output
+2. Authenticates with Google using the service account credentials (JWT + OAuth2)
+3. Uploads the zip to Google Drive using the resumable upload API (4 MB chunks)
