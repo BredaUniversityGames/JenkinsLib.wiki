@@ -265,10 +265,10 @@ Different stages require different credential types:
 
 | Stage              | Credential Kind        | What to Store               |
 | ------------------ | ---------------------- | --------------------------- |
-| `deploy.steam()`   | Username with password | Steam username + password   |
-| `deploy.itch()`    | Secret text            | Butler API key              |
-| `deploy.gdrive()`  | Secret file            | GDrive service account JSON |
-| `deploy.epic()`    | Secret text            | Epic client secret          |
-| `symbols.sentry()` | Secret text            | Sentry auth token           |
+| `steam.deploy()`   | Username with password | Steam username + password   |
+| `itch.deploy()`    | Secret text            | Butler API key              |
+| `gdrive.deploy()`  | Secret file            | GDrive service account JSON |
+| `epic.deploy()`    | Secret text            | Epic client secret          |
+| `sentry.upload()`  | Secret text            | Sentry auth token           |
 
 See each [stage's documentation](Home#stage-reference) for detailed credential setup.

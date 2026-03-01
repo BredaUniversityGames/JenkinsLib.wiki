@@ -1,4 +1,4 @@
-# symbols.sentry()
+# sentry.upload()
 
 Uploads debug symbols (PDB files) to Sentry for crash report symbolication.
 
@@ -6,10 +6,10 @@ Uploads debug symbols (PDB files) to Sentry for crash report symbolication.
 
 ```groovy
 stages {
-    vcs.perforce()
-    build.ue5()
-    symbols.sentry()
-    notify.discord()
+    perforce.sync()
+    ue5.build()
+    sentry.upload()
+    discord.notify()
 }
 ```
 

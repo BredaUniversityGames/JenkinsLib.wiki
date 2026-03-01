@@ -1,4 +1,4 @@
-# deploy.gdrive()
+# gdrive.deploy()
 
 Uploads your build as a zip archive to Google Drive using a service account.
 
@@ -6,10 +6,10 @@ Uploads your build as a zip archive to Google Drive using a service account.
 
 ```groovy
 stages {
-    vcs.perforce()
-    build.ue5()
-    deploy.gdrive()
-    notify.discord()
+    perforce.sync()
+    ue5.build()
+    gdrive.deploy()
+    discord.notify()
 }
 ```
 

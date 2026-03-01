@@ -1,4 +1,4 @@
-# vcs.git()
+# git.sync()
 
 Checks out your project from a Git repository using the Jenkins Git plugin.
 
@@ -6,7 +6,7 @@ Checks out your project from a Git repository using the Jenkins Git plugin.
 
 ```groovy
 stages {
-    vcs.git()
+    git.sync()
     // ...
 }
 ```
@@ -15,7 +15,7 @@ With overrides:
 
 ```groovy
 stages {
-    vcs.git(
+    git.sync(
         GIT_BRANCH: 'develop'
     )
     // ...
@@ -45,8 +45,8 @@ stages {
 
 | Method | Description |
 | --- | --- |
-| `vcs.getCommitHash()` | Get the current HEAD commit hash |
-| `vcs.getCommitMessage()` | Get the latest commit message |
+| `git.getCommitHash()` | Get the current HEAD commit hash |
+| `git.getCommitMessage()` | Get the latest commit message |
 
 ## Credential Setup
 

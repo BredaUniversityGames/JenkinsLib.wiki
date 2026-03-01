@@ -1,4 +1,4 @@
-# test.vs()
+# vs.test()
 
 Runs C++ tests using CTest or GoogleTest and publishes JUnit results to Jenkins.
 
@@ -6,14 +6,14 @@ Runs C++ tests using CTest or GoogleTest and publishes JUnit results to Jenkins.
 
 ```groovy
 stages {
-    vcs.git()
-    build.vs()
-    test.vs()
+    git.sync()
+    vs.build()
+    vs.test()
     // ...
 }
 ```
 
-> **Note:** `test.vs()` must be used with `build.vs()` — it reads the build configuration from context.
+> **Note:** `vs.test()` must be used with `vs.build()` — it reads the build configuration from context.
 
 ## Parameters
 

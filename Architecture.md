@@ -2,25 +2,28 @@
 
 ## Module Organization
 
-Modules are organized as grouped `vars/` scripts with implementation classes in `src/com/buas/`:
+Each tool has its own `vars/` script with implementation classes in `src/com/buas/`:
 
 | Script | Methods | Purpose |
 | --- | --- | --- |
-| `vcs.groovy` | `vcs.perforce()`, `vcs.git()` | Version control |
-| `build.groovy` | `build.ue5()`, `build.vs()` | Build systems |
-| `test.groovy` | `test.ue5()`, `test.vs()` | Testing |
-| `deploy.groovy` | `deploy.steam()`, `deploy.itch()`, `deploy.gdrive()`, `deploy.epic()` | Deployment |
-| `notify.groovy` | `notify.discord()` | Notifications |
-| `review.groovy` | `review.swarm()` | Code reviews |
-| `symbols.groovy` | `symbols.sentry()` | Debug symbols |
+| `perforce.groovy` | `perforce.sync()` | Perforce/Helix Core |
+| `git.groovy` | `git.sync()` | Git/GitHub |
+| `ue5.groovy` | `ue5.build()`, `ue5.test()` | Unreal Engine 5 |
+| `vs.groovy` | `vs.build()`, `vs.test()` | Visual Studio / MSBuild |
+| `steam.groovy` | `steam.deploy()` | Steam deployment |
+| `itch.groovy` | `itch.deploy()` | itch.io deployment |
+| `gdrive.groovy` | `gdrive.deploy()` | Google Drive deployment |
+| `epic.groovy` | `epic.deploy()` | Epic Games Store deployment |
+| `swarm.groovy` | `swarm.review()` | Helix Swarm code reviews |
+| `sentry.groovy` | `sentry.upload()` | Sentry debug symbols |
+| `discord.groovy` | `discord.notify()` | Discord notifications |
 | `stages.groovy` | `stages { ... }` | Pipeline orchestrator |
 
-Utilities (unchanged):
+Utilities:
 
 | Script | Purpose |
 | --- | --- |
 | `log.groovy` | Logging (`log()`, `log.warning()`, `log.error()`) |
-| `testRunner.groovy` | Generic test runner (CTest, GoogleTest) |
 | `utilWin.groovy` | Windows path helpers |
 | `utilZip.groovy` | Zip/unzip operations |
 | `utilPython.groovy` | Python script runner |
@@ -33,17 +36,17 @@ When you write:
 
 ```groovy
 stages {
-    vcs.perforce()
-    build.ue5()
-    deploy.steam()
-    notify.discord()
+    perforce.sync()
+    ue5.build()
+    steam.deploy()
+    discord.notify()
 }
 ```
 
-Each method (e.g., `deploy.steam()`) creates an implementation class and registers a module with the orchestrator:
+Each method (e.g., `steam.deploy()`) creates an implementation class and registers a module with the orchestrator:
 
 ```groovy
-def steam(Map overrides = [:]) {
+def deploy(Map overrides = [:]) {
     def impl = new com.buas.deploy.Steam(this)
     ModuleRegistry.register(
         category: 'deploy',
@@ -70,20 +73,20 @@ def steam(Map overrides = [:]) {
 A `ctx` map is passed through all stages, allowing modules to share data:
 
 ```
-vcs.perforce() → sets ctx.revision, ctx.changelist, ctx.vcsType
-build.ue5()    → sets ctx.buildConfig, ctx.buildPlatform, ctx.engineRoot
-test.ue5()     → sets ctx.testResults
-deploy.steam() → reads ctx.outputDir, ctx.buildPlatform
-notify.discord() → reads ctx.revision, ctx.buildConfig, ctx.testResults
+perforce.sync()  → sets ctx.revision, ctx.changelist, ctx.vcsType
+ue5.build()      → sets ctx.buildConfig, ctx.buildPlatform, ctx.engineRoot
+ue5.test()       → sets ctx.testResults
+steam.deploy()   → reads ctx.outputDir, ctx.buildPlatform
+discord.notify() → reads ctx.revision, ctx.buildConfig, ctx.testResults
 ```
 
 ## Design Principles
 
 1. **Stateless modules** — no module-level mutable state. All config passed via Map parameters.
-2. **Pluggable modules** — add new implementations by creating a class in `src/com/buas/` and a registration method in the corresponding `vars/` script.
+2. **Pluggable modules** — add new implementations by creating a class in `src/com/buas/` and a `vars/` script.
 3. **Parallel deployments** — independent deploy stages run simultaneously.
 4. **Secure credentials** — all secrets use Jenkins `withCredentials`, never raw parameters.
-5. **Closure-based dispatch** — modules register execute/cleanup/notify closures, allowing multiple modules per `vars/` script.
+5. **Closure-based dispatch** — modules register execute/cleanup/notify closures.
 
 ## src/ Class Pattern
 
@@ -147,10 +150,10 @@ Jenkins DSL calls (`bat`, `withCredentials`, `writeFile`, etc.) are accessed via
    }
    ```
 
-2. **Add a registration method** to `vars/notify.groovy`:
+2. **Create a `vars/slack.groovy` script**:
 
    ```groovy
-   def slack(Map overrides = [:]) {
+   def notify(Map overrides = [:]) {
        def impl = new com.buas.notify.Slack(this)
        ModuleRegistry.register(
            category: 'notify',
@@ -166,16 +169,16 @@ Jenkins DSL calls (`bat`, `withCredentials`, `writeFile`, etc.) are accessed via
 
    ```groovy
    stages {
-       vcs.perforce()
-       build.ue5()
-       notify.discord()
-       notify.slack()
+       perforce.sync()
+       ue5.build()
+       discord.notify()
+       slack.notify()
    }
    ```
 
 ## Groups System (Swarm/Discord Integration)
 
-The `review.swarm()` and `notify.discord()` modules use a JSON groups format for managing team participants and Discord mentions:
+The `swarm.review()` and `discord.notify()` modules use a JSON groups format for managing team participants and Discord mentions:
 
 ```json
 {

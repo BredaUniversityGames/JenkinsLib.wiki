@@ -7,37 +7,37 @@
 
 **Version Control**
 
-- [vcs.perforce()](Perforce)
-- [vcs.git()](Git)
+- [perforce.sync()](Perforce)
+- [git.sync()](Git)
 
 **Build**
 
-- [build.ue5()](Build-UE5)
-- [build.vs()](Build-VS)
+- [ue5.build()](Build-UE5)
+- [vs.build()](Build-VS)
 
 **Testing**
 
-- [test.ue5()](Test-UE5)
-- [test.vs()](Test-VS)
+- [ue5.test()](Test-UE5)
+- [vs.test()](Test-VS)
 
 **Deployment**
 
-- [deploy.steam()](Steam)
-- [deploy.itch()](Itch)
-- [deploy.gdrive()](GDrive)
-- [deploy.epic()](Epic)
+- [steam.deploy()](Steam)
+- [itch.deploy()](Itch)
+- [gdrive.deploy()](GDrive)
+- [epic.deploy()](Epic)
 
 **Code Review**
 
-- [review.swarm()](Swarm)
+- [swarm.review()](Swarm)
 
 **Debug Symbols**
 
-- [symbols.sentry()](Sentry)
+- [sentry.upload()](Sentry)
 
 **Notifications**
 
-- [notify.discord()](Discord)
+- [discord.notify()](Discord)
 
 **Reference**
 

@@ -10,12 +10,12 @@ library identifier: 'JenkinsLib@main',
         remote: 'https://github.com/BredaUniversityGames/JenkinsLib'])
 
 stages {
-    vcs.perforce()
-    build.ue5()
-    test.ue5()
-    deploy.steam()
-    deploy.itch()
-    notify.discord()
+    perforce.sync()
+    ue5.build()
+    ue5.test()
+    steam.deploy()
+    itch.deploy()
+    discord.notify()
 }
 ```
 
@@ -23,10 +23,10 @@ Comment or uncomment modules to add or remove stages and their parameters. Each 
 
 ```groovy
 stages {
-    vcs.perforce(P4_HOST: 'ssl:custom.host:1666')
-    build.ue5(BUILD_CONFIG: 'Shipping')
-    deploy.steam()
-    notify.discord()
+    perforce.sync(P4_HOST: 'ssl:custom.host:1666')
+    ue5.build(BUILD_CONFIG: 'Shipping')
+    steam.deploy()
+    discord.notify()
 }
 ```
 
@@ -44,37 +44,37 @@ Pick one module from each category. Comment out what you don't need.
 
 **Version Control** (pick one)
 
-- [vcs.perforce()](stages/vcs/Perforce) - Perforce/Helix Core
-- [vcs.git()](stages/vcs/Git) - Git/GitHub
+- [perforce.sync()](stages/vcs/Perforce) - Perforce/Helix Core
+- [git.sync()](stages/vcs/Git) - Git/GitHub
 
 **Build** (pick one)
 
-- [build.ue5()](stages/build/Build-UE5) - Unreal Engine 5
-- [build.vs()](stages/build/Build-VS) - Visual Studio / MSBuild
+- [ue5.build()](stages/build/Build-UE5) - Unreal Engine 5
+- [vs.build()](stages/build/Build-VS) - Visual Studio / MSBuild
 
 **Testing** (optional, must match build engine)
 
-- [test.ue5()](stages/test/Test-UE5) - UE5 Automation Tests
-- [test.vs()](stages/test/Test-VS) - CTest / GoogleTest
+- [ue5.test()](stages/test/Test-UE5) - UE5 Automation Tests
+- [vs.test()](stages/test/Test-VS) - CTest / GoogleTest
 
 **Deployment** (optional, any combination)
 
-- [deploy.steam()](stages/deploy/Steam) - Steam via SteamCMD
-- [deploy.itch()](stages/deploy/Itch) - itch.io via Butler
-- [deploy.gdrive()](stages/deploy/GDrive) - Google Drive upload
-- [deploy.epic()](stages/deploy/Epic) - Epic Games Store via BuildPatchTool
+- [steam.deploy()](stages/deploy/Steam) - Steam via SteamCMD
+- [itch.deploy()](stages/deploy/Itch) - itch.io via Butler
+- [gdrive.deploy()](stages/deploy/GDrive) - Google Drive upload
+- [epic.deploy()](stages/deploy/Epic) - Epic Games Store via BuildPatchTool
 
 **Code Review** (optional)
 
-- [review.swarm()](stages/review/Swarm) - Helix Swarm
+- [swarm.review()](stages/review/Swarm) - Helix Swarm
 
 **Debug Symbols** (optional)
 
-- [symbols.sentry()](stages/symbols/Sentry) - Sentry symbol upload
+- [sentry.upload()](stages/symbols/Sentry) - Sentry symbol upload
 
 **Notifications** (optional)
 
-- [notify.discord()](stages/notify/Discord) - Discord webhooks
+- [discord.notify()](stages/notify/Discord) - Discord webhooks
 
 ### Reference
 

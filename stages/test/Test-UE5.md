@@ -1,4 +1,4 @@
-# test.ue5()
+# ue5.test()
 
 Runs Unreal Engine 5 automation tests and publishes JUnit results to Jenkins.
 
@@ -6,14 +6,14 @@ Runs Unreal Engine 5 automation tests and publishes JUnit results to Jenkins.
 
 ```groovy
 stages {
-    vcs.perforce()
-    build.ue5()
-    test.ue5()
+    perforce.sync()
+    ue5.build()
+    ue5.test()
     // ...
 }
 ```
 
-> **Note:** `test.ue5()` must be used with `build.ue5()` — it depends on the build context (engine root, project path, config, platform).
+> **Note:** `ue5.test()` must be used with `ue5.build()` — it depends on the build context (engine root, project path, config, platform).
 
 ## Parameters
 

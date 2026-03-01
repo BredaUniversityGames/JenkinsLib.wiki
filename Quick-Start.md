@@ -12,10 +12,10 @@ library identifier: 'JenkinsLib@main',
         remote: 'https://github.com/BredaUniversityGames/JenkinsLib'])
 
 stages {
-    vcs.perforce()
-    build.ue5()
-    // deploy.steam()
-    notify.discord()
+    perforce.sync()
+    ue5.build()
+    // steam.deploy()
+    discord.notify()
 }
 ```
 
@@ -71,7 +71,7 @@ You can create separate Jenkinsfiles for different tasks and point each Jenkins 
 | `Jenkinsfile.daily` | `Jenkinsfile.daily` | Nightly/daily build with full tests |
 | `Jenkinsfile.deploy` | `Jenkinsfile.deploy` | Build + deploy to Steam/itch.io |
 
-Each Jenkinsfile can include different stages — for example, a daily build might run tests that are too slow for every commit, while a deploy Jenkinsfile includes `deploy.steam()` but the default one does not.
+Each Jenkinsfile can include different stages — for example, a daily build might run tests that are too slow for every commit, while a deploy Jenkinsfile includes `steam.deploy()` but the default one does not.
 
 To use this, create multiple pipeline jobs in Jenkins (e.g., `MyGame-Build`, `MyGame-Nightly`, `MyGame-Deploy`), each pointing to the same repository but with a different **Script Path**.
 

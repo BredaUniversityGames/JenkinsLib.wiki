@@ -1,4 +1,4 @@
-# notify.discord()
+# discord.notify()
 
 Sends build status notifications, test reports, and review notifications to a Discord channel via webhooks.
 
@@ -6,11 +6,11 @@ Sends build status notifications, test reports, and review notifications to a Di
 
 ```groovy
 stages {
-    vcs.perforce()
-    build.ue5()
-    test.ue5()
-    deploy.steam()
-    notify.discord()
+    perforce.sync()
+    ue5.build()
+    ue5.test()
+    steam.deploy()
+    discord.notify()
 }
 ```
 
@@ -50,30 +50,30 @@ Sends an embed with:
 
 ### Test Report
 
-If `test.ue5()` or `test.vs()` ran, sends a test summary:
+If `ue5.test()` or `vs.test()` ran, sends a test summary:
 - Succeeded / failed / warning counts
 - Link to the Jenkins test report
 
 ### Review Notification
 
-If `review.swarm()` ran, sends a review notification:
+If `swarm.review()` ran, sends a review notification:
 - Link to the Swarm review
 - Review author
 - Participants
 
 ## Direct-Use Methods
 
-Available on the `notify` object for custom notifications:
+Available on the `discord` object for custom notifications:
 
 | Method | Description |
 | --- | --- |
-| `notify.send(buildInfo, webhook)` | Send build status notification |
-| `notify.sendTestReport(reportInfo, webhook)` | Send test report |
-| `notify.sendReviewNotification(reviewInfo, webhook)` | Send review notification |
-| `notify.sendCustom(title, color, fields, webhook)` | Send a custom embed |
-| `notify.createGroup(...)` | Create a group for mentions |
-| `notify.mentionGroup(name, groups)` | Format a Discord mention |
-| `notify.mentionGroups(names, groups)` | Format multiple mentions |
+| `discord.send(buildInfo, webhook)` | Send build status notification |
+| `discord.sendTestReport(reportInfo, webhook)` | Send test report |
+| `discord.sendReviewNotification(reviewInfo, webhook)` | Send review notification |
+| `discord.sendCustom(title, color, fields, webhook)` | Send a custom embed |
+| `discord.createGroup(...)` | Create a group for mentions |
+| `discord.mentionGroup(name, groups)` | Format a Discord mention |
+| `discord.mentionGroups(names, groups)` | Format multiple mentions |
 
 ## Groups Integration
 

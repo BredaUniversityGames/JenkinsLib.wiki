@@ -1,4 +1,4 @@
-# build.vs()
+# vs.build()
 
 Builds a Visual Studio / MSBuild project (.sln or .vcxproj).
 
@@ -6,8 +6,8 @@ Builds a Visual Studio / MSBuild project (.sln or .vcxproj).
 
 ```groovy
 stages {
-    vcs.git()
-    build.vs()
+    git.sync()
+    vs.build()
     // ...
 }
 ```
@@ -16,8 +16,8 @@ With overrides:
 
 ```groovy
 stages {
-    vcs.git()
-    build.vs(
+    git.sync()
+    vs.build(
         VS_CONFIG: 'Release',
         VS_PLATFORM: 'x64'
     )

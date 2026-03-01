@@ -1,4 +1,4 @@
-# review.swarm()
+# swarm.review()
 
 Creates Helix Swarm code reviews automatically from Perforce changelists via the Swarm REST API (v9).
 
@@ -6,19 +6,19 @@ Creates Helix Swarm code reviews automatically from Perforce changelists via the
 
 ```groovy
 stages {
-    vcs.perforce()
-    build.ue5()
-    review.swarm()
-    notify.discord()
+    perforce.sync()
+    ue5.build()
+    swarm.review()
+    discord.notify()
 }
 ```
 
-> **Note:** Requires `vcs.perforce()` — uses the Perforce credential and changelist from context.
+> **Note:** Requires `perforce.sync()` — uses the Perforce credential and changelist from context.
 
 ## Prerequisites
 
 - A Helix Swarm server accessible from the Jenkins agent
-- The Perforce credential (from `vcs.perforce()`) must have Swarm access
+- The Perforce credential (from `perforce.sync()`) must have Swarm access
 
 ## Parameters
 
@@ -29,28 +29,28 @@ stages {
 
 ## How It Works
 
-1. Creates a Perforce ticket using the `vcs.perforce()` credential
+1. Creates a Perforce ticket using the `perforce.sync()` credential
 2. Creates a new Swarm review for the current changelist
 3. Sets `ctx.reviewId`, `ctx.reviewAuthor`, and `ctx.swarmUrl` for notification modules
 
 ## Direct-Use Methods
 
-Available on the `review` object for advanced usage:
+Available on the `swarm` object for advanced usage:
 
 | Method | Description |
 | --- | --- |
-| `review.createReview(config)` | Create a review from a changelist |
-| `review.upVote(config)` | Upvote a review |
-| `review.downVote(config)` | Downvote a review |
-| `review.comment(config)` | Add a comment to a review |
-| `review.setState(config)` | Set review state |
-| `review.needsReview(config)` | Set state to "needsReview" |
-| `review.needsRevision(config)` | Set state to "needsRevision" |
-| `review.approve(config)` | Approve a review |
-| `review.archive(config)` | Archive a review |
-| `review.reject(config)` | Reject a review |
-| `review.getParticipantsOfGroup(name, groups)` | Get Swarm IDs for a group |
-| `review.getParticipantsOfGroups(names, groups)` | Get Swarm IDs for multiple groups |
+| `swarm.createReview(config)` | Create a review from a changelist |
+| `swarm.upVote(config)` | Upvote a review |
+| `swarm.downVote(config)` | Downvote a review |
+| `swarm.comment(config)` | Add a comment to a review |
+| `swarm.setState(config)` | Set review state |
+| `swarm.needsReview(config)` | Set state to "needsReview" |
+| `swarm.needsRevision(config)` | Set state to "needsRevision" |
+| `swarm.approve(config)` | Approve a review |
+| `swarm.archive(config)` | Archive a review |
+| `swarm.reject(config)` | Reject a review |
+| `swarm.getParticipantsOfGroup(name, groups)` | Get Swarm IDs for a group |
+| `swarm.getParticipantsOfGroups(names, groups)` | Get Swarm IDs for multiple groups |
 
 ## Groups Integration
 

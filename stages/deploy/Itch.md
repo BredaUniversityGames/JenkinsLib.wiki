@@ -1,4 +1,4 @@
-# deploy.itch()
+# itch.deploy()
 
 Deploys your build to itch.io via [Butler](https://itch.io/docs/butler/).
 
@@ -6,10 +6,10 @@ Deploys your build to itch.io via [Butler](https://itch.io/docs/butler/).
 
 ```groovy
 stages {
-    vcs.perforce()
-    build.ue5()
-    deploy.itch()
-    notify.discord()
+    perforce.sync()
+    ue5.build()
+    itch.deploy()
+    discord.notify()
 }
 ```
 

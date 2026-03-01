@@ -19,7 +19,7 @@ Optional plugins depending on which stages you use:
 
 | Plugin                                         | Required for                                       |
 | ---------------------------------------------- | -------------------------------------------------- |
-| [**JUnit**](https://plugins.jenkins.io/junit/) | `test.ue5()`, `test.vs()` — test result publishing |
+| [**JUnit**](https://plugins.jenkins.io/junit/) | `ue5.test()`, `vs.test()` — test result publishing |
 
 ## Folder Structure
 
@@ -63,14 +63,14 @@ JenkinsLib pipelines expect a Windows build agent.
 - Windows 10/11 or Windows Server
 - Node label: `Windows` (the pipeline uses `node('Windows')` — see [Setting the Node Label](#setting-the-node-label) below)
 - Tools installed on the agent:
-  - [Perforce CLI (`p4.exe`)](https://www.perforce.com/downloads/helix-command-line-client-p4) if using `vcs.perforce()`
-  - [Unreal Engine 5](https://www.unrealengine.com/download) if using `build.ue5()`
-  - [Visual Studio](https://visualstudio.microsoft.com/downloads/) / MSBuild if using `build.vs()`
-  - [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD#Downloading_SteamCMD) if using `deploy.steam()`
-  - [Butler](https://itch.io/docs/butler/installing.html) if using `deploy.itch()`
-  - [Python 3](https://www.python.org/downloads/) if using `deploy.gdrive()` or `build.ue5()` with `MATCH_BUILD_ID`
-  - [BuildPatchTool](https://dev.epicgames.com/documentation/en-us/epic-games-store/buildpatch-tool-instructions-for-epic-games-store) if using `deploy.epic()`
-  - [sentry-cli](https://docs.sentry.io/cli/installation/) if using `symbols.sentry()`
+  - [Perforce CLI (`p4.exe`)](https://www.perforce.com/downloads/helix-command-line-client-p4) if using `perforce.sync()`
+  - [Unreal Engine 5](https://www.unrealengine.com/download) if using `ue5.build()`
+  - [Visual Studio](https://visualstudio.microsoft.com/downloads/) / MSBuild if using `vs.build()`
+  - [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD#Downloading_SteamCMD) if using `steam.deploy()`
+  - [Butler](https://itch.io/docs/butler/installing.html) if using `itch.deploy()`
+  - [Python 3](https://www.python.org/downloads/) if using `gdrive.deploy()` or `ue5.build()` with `MATCH_BUILD_ID`
+  - [BuildPatchTool](https://dev.epicgames.com/documentation/en-us/epic-games-store/buildpatch-tool-instructions-for-epic-games-store) if using `epic.deploy()`
+  - [sentry-cli](https://docs.sentry.io/cli/installation/) if using `sentry.upload()`
 
 ### Setting the Node Label
 

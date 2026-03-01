@@ -1,4 +1,4 @@
-# build.ue5()
+# ue5.build()
 
 Builds an Unreal Engine 5 project using RunUAT. Supports Blueprint, Precompiled, and Custom build methods.
 
@@ -6,8 +6,8 @@ Builds an Unreal Engine 5 project using RunUAT. Supports Blueprint, Precompiled,
 
 ```groovy
 stages {
-    vcs.perforce()
-    build.ue5()
+    perforce.sync()
+    ue5.build()
     // ...
 }
 ```
@@ -16,8 +16,8 @@ With overrides:
 
 ```groovy
 stages {
-    vcs.perforce()
-    build.ue5(
+    perforce.sync()
+    ue5.build(
         BUILD_CONFIG: 'Shipping',
         UE5_BUILD_METHOD_CHOICES: ['Precompiled', 'Blueprint']
     )
@@ -66,14 +66,14 @@ Uses the flags specified in `UE5_CUSTOM_FLAGS`. Use this when Blueprint or Preco
 
 ## Direct-Use Methods
 
-These methods are available on the `build` object:
+These methods are available on the `ue5` object:
 
 | Method | Description |
 | --- | --- |
-| `build.runTests(config)` | Run UE5 automation tests |
-| `build.getTestResults()` | Read test results JSON |
-| `build.getJUnitXMLFromJSON(json)` | Convert UE5 test JSON to JUnit XML |
-| `build.fixupRedirects(config)` | Fix up redirectors in the project |
+| `ue5.runTests(config)` | Run UE5 automation tests |
+| `ue5.getTestResults()` | Read test results JSON |
+| `ue5.getJUnitXMLFromJSON(json)` | Convert UE5 test JSON to JUnit XML |
+| `ue5.fixupRedirects(config)` | Fix up redirectors in the project |
 
 ## Troubleshooting
 

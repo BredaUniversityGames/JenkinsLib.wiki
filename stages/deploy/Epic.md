@@ -1,4 +1,4 @@
-# deploy.epic()
+# epic.deploy()
 
 Deploys your build to the Epic Games Store via BuildPatchTool.
 
@@ -6,10 +6,10 @@ Deploys your build to the Epic Games Store via BuildPatchTool.
 
 ```groovy
 stages {
-    vcs.perforce()
-    build.ue5()
-    deploy.epic()
-    notify.discord()
+    perforce.sync()
+    ue5.build()
+    epic.deploy()
+    discord.notify()
 }
 ```
 

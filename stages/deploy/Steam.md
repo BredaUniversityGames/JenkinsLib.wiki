@@ -1,4 +1,4 @@
-# deploy.steam()
+# steam.deploy()
 
 Deploys your build to Steam via SteamCMD. Handles VDF manifest generation, SteamGuard authentication, and upload.
 
@@ -6,10 +6,10 @@ Deploys your build to Steam via SteamCMD. Handles VDF manifest generation, Steam
 
 ```groovy
 stages {
-    vcs.perforce()
-    build.ue5()
-    deploy.steam()
-    notify.discord()
+    perforce.sync()
+    ue5.build()
+    steam.deploy()
+    discord.notify()
 }
 ```
 

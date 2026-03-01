@@ -1,4 +1,4 @@
-# vcs.perforce()
+# perforce.sync()
 
 Checks out your project from a Perforce/Helix Core depot. Supports workspace templates and direct depot mappings, with incremental syncs for fast builds.
 
@@ -6,7 +6,7 @@ Checks out your project from a Perforce/Helix Core depot. Supports workspace tem
 
 ```groovy
 stages {
-    vcs.perforce()
+    perforce.sync()
     // ...
 }
 ```
@@ -15,7 +15,7 @@ With overrides:
 
 ```groovy
 stages {
-    vcs.perforce(
+    perforce.sync(
         P4_HOST: 'ssl:perforce.buas.nl:1666',
         P4_FORCE_CLEAN: true
     )
@@ -107,15 +107,15 @@ Use `${P4_WORKSPACE}` as the client name on the right side. The pipeline creates
 
 ## Direct-Use Methods
 
-These methods are available on the `vcs` object for advanced usage outside the standard pipeline:
+These methods are available on the `perforce` object for advanced usage outside the standard pipeline:
 
 | Method | Description |
 | --- | --- |
-| `vcs.createTicket(config)` | Create a Perforce login ticket |
-| `vcs.getLatestChangelist(config)` | Get the latest submitted changelist number |
-| `vcs.unshelve(config)` | Unshelve a changelist |
-| `vcs.getChangelistDescription(config)` | Get a changelist's description |
-| `vcs.publish(config)` | Submit pending changes |
+| `perforce.createTicket(config)` | Create a Perforce login ticket |
+| `perforce.getLatestChangelist(config)` | Get the latest submitted changelist number |
+| `perforce.unshelve(config)` | Unshelve a changelist |
+| `perforce.getChangelistDescription(config)` | Get a changelist's description |
+| `perforce.publish(config)` | Submit pending changes |
 
 ## Troubleshooting
 
