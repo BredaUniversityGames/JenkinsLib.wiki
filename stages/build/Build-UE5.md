@@ -36,8 +36,7 @@ stages {
 | --- | --- | --- |
 | `UE5_BUILD_METHOD` | `Blueprint` | Build method: `Blueprint`, `Precompiled`, or `Custom` |
 | `UE5_ENGINE_VERSION` | _(auto-detected)_ | Engine version (e.g., `5.3`). Auto-detected from `UE5_ENGINE_ROOT` env var. Falls back to a text field if not set. |
-| `UE5_PROJECT_PATH` | _(empty)_ | Absolute path to `.uproject` file |
-| `UE5_PROJECT_NAME` | _(empty)_ | Project name (without extension) |
+| `UE5_PROJECT_PATH` | _(empty)_ | Relative path to `.uproject` file (from workspace root) |
 | `UE5_CUSTOM_FLAGS` | `-Cook -Allmaps -Build -Stage -Pak -Rocket -Prereqs -Package` | Custom RunUAT flags (only for Custom method) |
 | `UE5_BUILD_CONFIG` | `Development` | Build configuration (`Development`, `Shipping`, `DebugGame`, `Debug`, `Test`) |
 | `UE5_BUILD_PLATFORM` | `Win64` | Target platform (`Win64`, `Linux`, `PS5`) |
