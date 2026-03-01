@@ -17,7 +17,7 @@ stages {
 
 - A Google Cloud service account with Drive API access
 - Service account JSON key file stored as a Jenkins credential
-- A Google Drive folder shared with the service account email
+- A **Shared Drive** (not a regular folder) with the service account added as a member
 
 ## Parameters
 
@@ -30,7 +30,7 @@ stages {
 
 ### Creating a Google Cloud Project
 
-1. Go to [Google Cloud Console](https://console.cloud.google.com/) and sign in with your Google account
+1. Go to [Google Cloud Console](https://console.cloud.google.com/) and sign in with your **BUas Google Workspace** account (Shared Drives require a Workspace account — personal Gmail accounts will not work)
 2. Click the project dropdown at the top of the page (next to "Google Cloud") and click **New Project**
 3. Enter a project name (e.g., `MyGame-Jenkins`), leave **Organization** and **Location** as "No organization", and click **Create** (no billing account is required)
 4. Make sure your new project is selected in the project dropdown
@@ -49,7 +49,15 @@ stages {
 5. Click on the newly created service account to open it
 6. Go to the **Keys** tab, click **Add Key > Create new key**
 7. Select **JSON** and click **Create** — the key file will download automatically
-8. Open Google Drive, right-click your target folder, click **Share**, and add the service account email (e.g., `jenkins-uploader@mygame-jenkins.iam.gserviceaccount.com`) with **Editor** access
+
+### Setting Up a Shared Drive
+
+Service accounts do not have personal storage quota, so uploads must go to a **Shared Drive** (not a regular "My Drive" folder).
+
+1. In Google Drive, click **Shared drives** in the left sidebar
+2. Click **New shared drive** and give it a name (e.g., `Jenkins Builds`)
+3. Click **Manage members**, add the service account email (e.g., `jenkins-uploader@mygame-jenkins.iam.gserviceaccount.com`) with **Contributor** access
+4. Create a folder inside the Shared Drive for your builds — use this folder's ID as `GDRIVE_FOLDER_ID`
 
 ### Adding to Jenkins
 
