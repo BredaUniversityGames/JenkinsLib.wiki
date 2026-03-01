@@ -23,7 +23,7 @@ Optional plugins depending on which stages you use:
 
 ## Shared Library
 
-JenkinsLib must be configured as a **Global Pipeline Library** so it is trusted and can auto-detect installed tools (e.g. UE5 engine versions).
+JenkinsLib must be configured as a **Global Trusted Pipeline Library** so it can run outside the Groovy sandbox. This is required for features like auto-detecting installed UE5 engine versions.
 
 1. Go to **Manage Jenkins > System**
 2. Scroll to **Global Trusted Pipeline Libraries** and click **Add**
@@ -43,7 +43,7 @@ JenkinsLib must be configured as a **Global Pipeline Library** so it is trusted 
    - All other settings (Behaviors, Library Path) can be left at their defaults
 4. Click **Save**
 
-> **Important:** Libraries configured here run as trusted code outside the Groovy sandbox. This is required for features like auto-detecting installed UE5 engine versions. Do not add untrusted repositories as global libraries.
+> **Important:** The library must be loaded in the Jenkinsfile using the `@Library` annotation (not the `library()` step) for trusted execution to apply. See the example Jenkinsfile for the correct syntax: `@Library('JenkinsLib') _`
 
 ## Folder Structure
 
@@ -124,7 +124,7 @@ Configure these environment variables on each build agent under **Manage Jenkins
 
 | Variable          | Example   | Description                                                                                                                                                                               |
 | ----------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `UE5_ENGINE_ROOT` | `C:\Epic` | Parent directory containing UE5 installations (e.g. `UE_5.3`, `UE_5.4`). Required for `ue5.build()`. The pipeline auto-detects installed versions and presents them as a build parameter. |
+| `UE5_ENGINE_ROOT` | `C:\Epic` | Parent directory containing UE5 installations (e.g. `UE_5.3`, `UE_5.4`). Required for `ue5.build()`. The pipeline resolves the engine path from the `UE5_ENGINE_VERSION` build parameter. |
 
 ### Workspace Path
 
