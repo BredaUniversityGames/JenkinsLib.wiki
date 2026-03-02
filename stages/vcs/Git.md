@@ -25,7 +25,7 @@ stages {
 ## Prerequisites
 
 - **Plugin**: Git plugin (usually pre-installed)
-- **Credential**: Git credential in Jenkins for private repos (see [Server Setup - Git Credentials](../Server-Setup#git-credentials))
+- **Credential**: Git credential in Jenkins for private repos (see [Server Setup - Git Credentials](Server-Setup#git-credentials))
 
 ## Parameters
 

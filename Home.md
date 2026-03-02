@@ -42,37 +42,37 @@ Pick one module from each category. Comment out what you don't need.
 
 **Version Control** (pick one)
 
-- [perforce.sync()](stages/vcs/Perforce) - Perforce/Helix Core
-- [git.sync()](stages/vcs/Git) - Git/GitHub
+- [perforce.sync()](Perforce) - Perforce/Helix Core
+- [git.sync()](Git) - Git/GitHub
 
 **Build** (pick one)
 
-- [ue5.build()](stages/build/Build-UE5) - Unreal Engine 5
-- [vs.build()](stages/build/Build-VS) - Visual Studio / MSBuild
+- [ue5.build()](Build-UE5) - Unreal Engine 5
+- [vs.build()](Build-VS) - Visual Studio / MSBuild
 
 **Testing** (optional, must match build engine)
 
-- [ue5.test()](stages/test/Test-UE5) - UE5 Automation Tests
-- [vs.test()](stages/test/Test-VS) - CTest / GoogleTest
+- [ue5.test()](Test-UE5) - UE5 Automation Tests
+- [vs.test()](Test-VS) - CTest / GoogleTest
 
 **Deployment** (optional, any combination)
 
-- [steam.deploy()](stages/deploy/Steam) - Steam via SteamCMD
-- [itch.deploy()](stages/deploy/Itch) - itch.io via Butler
-- [gdrive.deploy()](stages/deploy/GDrive) - Google Drive upload
-- [epic.deploy()](stages/deploy/Epic) - Epic Games Store via BuildPatchTool
+- [steam.deploy()](Steam) - Steam via SteamCMD
+- [itch.deploy()](Itch) - itch.io via Butler
+- [gdrive.deploy()](GDrive) - Google Drive upload
+- [epic.deploy()](Epic) - Epic Games Store via BuildPatchTool
 
 **Code Review** (optional)
 
-- [swarm.review()](stages/review/Swarm) - Helix Swarm
+- [swarm.review()](Swarm) - Helix Swarm
 
 **Debug Symbols** (optional)
 
-- [sentry.upload()](stages/symbols/Sentry) - Sentry symbol upload
+- [sentry.upload()](Sentry) - Sentry symbol upload
 
 **Notifications** (optional)
 
-- [discord.alert()](stages/notify/Discord) - Discord webhooks
+- [discord.alert()](Discord) - Discord webhooks
 
 ### Reference
 

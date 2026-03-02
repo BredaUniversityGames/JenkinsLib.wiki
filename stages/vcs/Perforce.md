@@ -26,7 +26,7 @@ stages {
 ## Prerequisites
 
 - **Plugin**: [P4 Plugin](https://plugins.jenkins.io/p4/)
-- **Credential**: Perforce Password or Ticket credential in Jenkins (see [Server Setup - Perforce Credentials](../Server-Setup#perforce-credentials))
+- **Credential**: Perforce Password or Ticket credential in Jenkins (see [Server Setup - Perforce Credentials](Server-Setup#perforce-credentials))
 - **Workspace**: A Perforce workspace template or depot mapping (see [Workspace Setup](#workspace-setup) below)
 
 ## Parameters
@@ -121,7 +121,7 @@ These methods are available on the `perforce` object for advanced usage outside 
 
 | Issue | Solution |
 | --- | --- |
-| "Trust not established" | Run `p4 trust` on the agent. See [Server Setup - SSL Fingerprint](../Server-Setup#trusting-the-ssl-fingerprint). |
+| "Trust not established" | Run `p4 trust` on the agent. See [Server Setup - SSL Fingerprint](Server-Setup#trusting-the-ssl-fingerprint). |
 | "Client 'xxx' unknown" | Workspace name doesn't match. Check `P4_WORKSPACE` against P4V. |
 | Sync takes too long | Narrow your view mapping. Only map folders needed for building. |
 | "File(s) up-to-date" | Normal — nothing changed since last sync. |

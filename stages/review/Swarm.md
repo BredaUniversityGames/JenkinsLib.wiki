@@ -54,4 +54,4 @@ Available on the `swarm` object for advanced usage:
 
 ## Groups Integration
 
-See [Architecture - Groups System](../Architecture#groups-system-swarmdiscord-integration) for the JSON groups format used with Swarm participant management.
+See [Architecture - Groups System](Architecture#groups-system-swarmdiscord-integration) for the JSON groups format used with Swarm participant management.

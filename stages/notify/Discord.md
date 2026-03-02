@@ -77,4 +77,4 @@ Available on the `discord` object for custom notifications:
 
 ## Groups Integration
 
-See [Architecture - Groups System](../Architecture#groups-system-swarmdiscord-integration) for the JSON groups format used with Discord mentions.
+See [Architecture - Groups System](Architecture#groups-system-swarmdiscord-integration) for the JSON groups format used with Discord mentions.
