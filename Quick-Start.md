@@ -90,8 +90,31 @@ Each stage has its own set of parameters. See the [stage reference pages](Home#s
 
 > **Tip:** Jenkins remembers the last parameter values you used. You only need to configure them once.
 
+## Matrix Builds (Optional)
+
+If you need to build for multiple platforms or configurations, wrap the relevant stages in a `matrix()` block:
+
+```groovy
+@Library('JenkinsLib') _
+
+stages {
+    perforce.sync()
+    matrix(UE5_BUILD_PLATFORM: ['Win64', 'PS4'],
+           UE5_BUILD_CONFIG: ['Development', 'Shipping']) {
+        ue5.build()
+        only(UE5_BUILD_CONFIG: 'Shipping') {
+            steam.deploy()
+        }
+    }
+    discord.alert()
+}
+```
+
+This builds all 4 platform/config combinations, but only deploys to Steam for Shipping builds. See [Matrix Builds](Matrix) for full documentation.
+
 ## Next Steps
 
 - [Server Setup](Server-Setup) — If you need to install plugins or configure credentials
 - [Stage Reference](Home#stage-reference) — Detailed documentation for each stage
+- [Matrix Builds](Matrix) — Multi-axis builds for platform/config combinations
 - [Architecture](Architecture) — How the module system works

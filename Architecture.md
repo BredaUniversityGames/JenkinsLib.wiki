@@ -18,6 +18,8 @@ Each tool has its own `vars/` script with implementation classes in `src/com/bua
 | `sentry.groovy` | `sentry.upload()` | Sentry debug symbols |
 | `discord.groovy` | `discord.alert()` | Discord notifications |
 | `stages.groovy` | `stages { ... }` | Pipeline orchestrator |
+| `matrix.groovy` | `matrix(axes) { ... }` | Multi-axis build combinations |
+| `only.groovy` | `only(condition) { ... }` | Conditional stage filter |
 
 Utilities:
 
@@ -63,10 +65,18 @@ def deploy(Map overrides = [:]) {
 `stages.groovy` collects all registered modules, then executes them in order:
 
 1. **Parameter collection** — all module parameters are merged and registered with Jenkins
-2. **Sequential execution** by category: `vcs` > `build` > `test` > `review` > `deploy` > `symbols`
-3. **Deploy stages run in parallel** — multiple deploy targets execute simultaneously
-4. **Notifications** run in the `finally` block (always execute, even on failure)
-5. **Cleanup** runs for modules that registered a cleanup closure
+2. **Pre-matrix stages** — modules registered before the matrix run by category order
+3. **Matrix stages** (if present) — each axis combination runs inner modules sequentially, with overridden params and isolated context per combination
+4. **Post-matrix stages** — modules registered after the matrix run by category order
+5. **Deploy stages run in parallel** — within each phase, multiple deploy targets execute simultaneously
+6. **Notifications** run in the `finally` block (always execute, even on failure)
+7. **Cleanup** runs for modules that registered a cleanup closure
+
+When no `matrix()` block is used, the pipeline runs identically to a single-phase execution (all modules are "pre-matrix").
+
+### Module Scoping (push/pop)
+
+`matrix()` and `only()` use `ModuleRegistry.push()` / `pop()` to capture modules registered inside their closures. `push()` places a sentinel marker on the registry; `pop()` returns all modules added after the most recent sentinel. This allows nested scoping — an `only()` inside a `matrix()` works correctly because each push/pop pair operates on its own sentinel.
 
 ### Context Passing
 
@@ -77,8 +87,10 @@ perforce.sync()  → sets ctx.revision, ctx.changelist, ctx.vcsType
 ue5.build()      → sets ctx.buildConfig, ctx.buildPlatform, ctx.engineRoot
 ue5.test()       → sets ctx.testResults
 steam.deploy()   → reads ctx.outputDir, ctx.buildPlatform
-discord.alert() → reads ctx.revision, ctx.buildConfig, ctx.testResults
+discord.alert()  → reads ctx.revision, ctx.buildConfig, ctx.testResults
 ```
+
+In a matrix build, each combination gets a cloned `ctx` with its own `outputDir` (`${WORKSPACE}\Output\<value1>\<value2>\...`). Changes to `ctx` inside one combination don't affect other combinations.
 
 ## Design Principles
 
