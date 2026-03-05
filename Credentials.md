@@ -110,22 +110,25 @@ If **Test Connection** fails with "Trust not established":
 - **Password**: a personal access token (not your actual password)
 - **ID**: e.g., `git-myproject`
 
-### Creating a Personal Access Token (GitHub)
+### Creating a Fine-Grained Personal Access Token (GitHub)
 
-GitHub no longer accepts account passwords for Git operations. You need a Personal Access Token (PAT) instead.
+GitHub no longer accepts account passwords for Git operations. You need a Personal Access Token (PAT) instead. Fine-grained tokens are recommended over classic tokens because they allow you to limit access to specific repositories and permissions.
 
-1. Go to [github.com/settings/tokens](https://github.com/settings/tokens)
-2. Click **Generate new token** > **Generate new token (classic)**
-3. Give it a descriptive name (e.g., `Jenkins - MyProject`)
-4. Set an expiration (or **No expiration** for CI — note the security trade-off)
-5. Select scopes:
-   - **repo** — full access to private repositories (required)
-6. Click **Generate token**
-7. **Copy the token immediately** — it won't be shown again
+1. Go to [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new)
+2. Fill in:
+   - **Token name**: a descriptive name (e.g., `Jenkins - MyProject`)
+   - **Expiration**: choose an expiration period (or **Custom** for a longer duration — note the security trade-off)
+   - **Resource owner**: select the organization that owns the repository (e.g., `BredaUniversityGames`)
+3. Under **Repository access**, select **Only select repositories** and pick the repository that Jenkins will build
+4. Under **Permissions > Repository permissions**, set:
+   - **Contents**: Read-only (or Read and write if the pipeline needs to push/tag)
+   - **Metadata**: Read-only (selected by default)
+5. Click **Generate token**
+6. **Copy the token immediately** — it won't be shown again
 
 Use this token as the **Password** field when creating the Jenkins credential.
 
-> **Tip:** If the repository belongs to a GitHub Organization with SAML SSO, you must also click **Configure SSO** next to the token and authorize it for that organization.
+> **Note:** If the organization requires approval for fine-grained tokens, an organization admin must approve the token before it can be used. You'll see the token status as "pending" until approved.
 
 **For SSH repositories:**
 
