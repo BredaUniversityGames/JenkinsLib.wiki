@@ -10,6 +10,7 @@ Each tool has its own `vars/` script with implementation classes in `src/com/bua
 | `git.groovy` | `git.sync()` | Git/GitHub |
 | `ue5.groovy` | `ue5.build()`, `ue5.test()` | Unreal Engine 5 |
 | `vs.groovy` | `vs.build()`, `vs.test()` | Visual Studio / MSBuild |
+| `cmake.groovy` | `cmake.build()`, `cmake.test()`, `cmake.pack()`, `cmake.workflow()` | CMake / CTest / CPack |
 | `steam.groovy` | `steam.deploy()` | Steam deployment |
 | `itch.groovy` | `itch.deploy()` | itch.io deployment |
 | `gdrive.groovy` | `gdrive.deploy()` | Google Drive deployment |
@@ -85,6 +86,7 @@ A `ctx` map is passed through all stages, allowing modules to share data:
 ```
 perforce.sync()  → sets ctx.revision, ctx.changelist, ctx.vcsType
 ue5.build()      → sets ctx.buildConfig, ctx.buildPlatform, ctx.engineRoot
+cmake.build()    → sets ctx.buildEngine, ctx.cmakeBuildPreset (or ctx.buildConfig, ctx.buildPlatform, ctx.cmakeBuildDir)
 ue5.test()       → sets ctx.testResults
 steam.deploy()   → reads ctx.outputDir, ctx.buildPlatform
 discord.alert()  → reads ctx.revision, ctx.buildConfig, ctx.testResults
