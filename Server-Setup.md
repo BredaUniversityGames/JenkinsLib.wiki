@@ -122,9 +122,10 @@ The pipeline runs on a node with the label `Windows`. You must assign this label
 
 Configure these environment variables on each build agent under **Manage Jenkins > Nodes > (node) > Configure > Node Properties > Environment variables**:
 
-| Variable          | Example   | Description                                                                                                                                                                               |
-| ----------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `UE5_ENGINE_ROOT` | `C:\Epic` | Parent directory containing UE5 installations (e.g. `UE_5.3`, `UE_5.4`). Required for `ue5.build()`. The pipeline auto-detects installed versions and presents them as a build parameter. |
+| Variable           | Example                  | Description                                                                                                                                                                               |
+| ------------------ | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `UE5_ENGINE_ROOT`  | `C:\Epic`                | Parent directory containing UE5 installations (e.g. `UE_5.3`, `UE_5.4`). Required for `ue5.build()`. The pipeline auto-detects installed versions and presents them as a build parameter. |
+| `ITCH_BUTLER_PATH` | `C:\Butler\butler.exe`   | Path to the Butler executable. Required for `itch.deploy()`.                                                                                                                              |
 
 ### Workspace Path
 
