@@ -16,12 +16,17 @@
 - [ue5.build()](Build-UE5)
 - [vs.build()](Build-VS)
 - [cmake.build()](Build-CMake)
+- [cmake.workflow()](Workflow-CMake)
 
 ## Testing
 
 - [ue5.test()](Test-UE5)
 - [vs.test()](Test-VS)
 - [cmake.test()](Test-CMake)
+
+## Packaging
+
+- [cmake.pack()](Pack-CMake)
 
 ## Deployment
 

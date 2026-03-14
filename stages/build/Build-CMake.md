@@ -129,44 +129,11 @@ Override default choices by passing maps to `cmake.build()`:
 | `CMAKE_ARGS` | Default configure arguments |
 | `CMAKE_BUILD_ARGS` | Default build arguments |
 
-## Additional Modules
+## See Also
 
-### cmake.pack()
-
-Packages the build output using CPack presets.
-
-```groovy
-stages {
-    git.sync()
-    cmake.build()
-    cmake.pack()
-    // ...
-}
-```
-
-| Parameter | Default | Description |
-| --- | --- | --- |
-| `CMAKE_PACKAGE_PRESET` | _(first preset)_ | CPack preset (from `CMakePresets.json`) |
-
-> **Note:** Requires `packagePresets` in your `CMakePresets.json`. The module is silently skipped if none are found.
-
-### cmake.workflow()
-
-Runs a full CMake workflow preset (configure + build + test in one step).
-
-```groovy
-stages {
-    git.sync()
-    cmake.workflow()
-    // ...
-}
-```
-
-| Parameter | Default | Description |
-| --- | --- | --- |
-| `CMAKE_WORKFLOW_PRESET` | _(first preset)_ | Workflow preset (from `CMakePresets.json`) |
-
-> **Note:** Requires `workflowPresets` in your `CMakePresets.json`. The module is silently skipped if none are found.
+- [cmake.test()](Test-CMake) — Run CTest with preset or manual configuration
+- [cmake.pack()](Pack-CMake) — Package build output with CPack
+- [cmake.workflow()](Workflow-CMake) — Run a full CMake workflow preset
 
 ## Direct-Use Methods
 
@@ -180,6 +147,7 @@ These methods are available on the `cmake` object for advanced or custom pipelin
 | `cmake.buildWithPreset(config)` | Build with a preset (preset, buildArgs) |
 | `cmake.install(config)` | Install (buildDir, config, prefix) |
 | `cmake.testWithPreset(config)` | Run CTest with a preset (preset, resultsFile) |
+| `cmake.packageProject(config)` | Manual CPack (buildDir, config, generator, args) |
 | `cmake.packageWithPreset(config)` | Run CPack with a preset (preset) |
 | `cmake.workflowWithPreset(config)` | Run a workflow preset (preset) |
 
