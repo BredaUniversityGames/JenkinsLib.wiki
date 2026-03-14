@@ -41,12 +41,37 @@ Butler pushes to an existing game page — it does not create one. You must crea
 
 ## Credential Setup
 
-1. Get your Butler API key from [itch.io API keys](https://itch.io/user/settings/api-keys) — look for the key with source `wharf`, or generate a new one
-2. Navigate to your team's folder in Jenkins
-3. **Credentials** > **Add Credentials**
-4. **Kind**: `Secret text`
-5. **Secret**: paste your Butler API key
-6. **ID**: e.g., `itch-myproject`
+### 1. Login to Butler locally
+
+Before you can get an API key, you need to run Butler's login flow on your local machine:
+
+```shell
+butler login
+```
+
+This opens a browser window to authenticate with itch.io and stores credentials locally.
+
+### 2. Find your API key
+
+After login, find the API key with source **wharf** in one of these locations:
+
+| Platform | Path |
+| --- | --- |
+| Windows | `%USERPROFILE%\.config\itch\butler_creds` |
+| Linux | `~/.config/itch/butler_creds` |
+| macOS | `~/Library/Application Support/itch/butler_creds` |
+
+Alternatively, find it on your [itch.io API keys](https://itch.io/user/settings/api-keys) settings page — the key you need has its source set to **wharf**.
+
+### 3. Add the API key to Jenkins
+
+1. Navigate to your team's folder in Jenkins
+2. **Credentials** > **Add Credentials**
+3. **Kind**: `Secret text`
+4. **Secret**: paste the API key from step 2
+5. **ID**: e.g., `itch-myproject`
+
+The pipeline passes this credential via the `BUTLER_API_KEY` environment variable, which Butler reads automatically in CI environments.
 
 > **Security:** Your API key is a secret. If it ever appears in build logs, revoke it immediately from the [API keys page](https://itch.io/user/settings/api-keys) and create a new one.
 
