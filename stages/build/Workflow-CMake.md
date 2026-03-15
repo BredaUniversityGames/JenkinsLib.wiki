@@ -1,7 +1,7 @@
 <!-- markdownlint-disable MD001 MD041 -->
 # cmake.workflow()
 
-Runs a full CMake workflow preset (configure + build + test in one step).
+Runs a full CMake workflow preset (configure + build + test + package in one step).
 
 ## Usage
 
@@ -30,7 +30,7 @@ stages {
 
 ### When to Use
 
-Workflow presets are useful when your `CMakePresets.json` defines a complete pipeline (configure, build, test) as a single workflow. This is simpler than chaining `cmake.build()` + `cmake.test()` separately, but offers less flexibility for customizing individual steps.
+Workflow presets are useful when your `CMakePresets.json` defines a complete pipeline (configure, build, test, package) as a single workflow. This is simpler than chaining `cmake.build()` + `cmake.test()` + `cmake.package()` separately, but offers less flexibility for customizing individual steps.
 
 ## Troubleshooting
 
