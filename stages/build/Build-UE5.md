@@ -41,6 +41,7 @@ stages {
 | `UE5_BUILD_CONFIG` | `Development` | Build configuration (`Development`, `Shipping`, `DebugGame`, `Debug`, `Test`) |
 | `UE5_BUILD_PLATFORM` | `Win64` | Target platform (`Win64`, `Linux`, `PS5`) |
 | `UE5_MATCH_BUILD_ID` | `false` | Patch project plugin BuildIds to match the engine (required for precompiled engines) |
+| `UE5_CLEAN_BUILD` | `false` | Force a clean build (passes `-Clean` to RunUAT, removing intermediate files before building) |
 
 > **Note — `UE5_MATCH_BUILD_ID`:** Unreal Engine embeds a unique BuildId in every compiled `.modules` file. When you use a precompiled engine, the engine's plugins already have a fixed BuildId. If your project contains its own compiled plugins, their BuildId will differ, and UE will refuse to load them due to the mismatch. Enabling this option copies the engine's BuildId into all project plugin `.modules` files before the build so they are treated as compatible. See [Versioning of Binaries](https://docs.unrealengine.com/4.27/en-US/ProductionPipelines/BuildTools/UnrealBuildTool/VersioningofBinaries) in the UE documentation.
 
