@@ -273,5 +273,6 @@ Different stages require different credential types:
 | `gdrive.deploy()`  | Secret file            | GDrive service account JSON |
 | `epic.deploy()`    | Secret text            | Epic client secret          |
 | `sentry.upload()`  | Secret text            | Sentry auth token           |
+| `github.release()` | Secret text            | GitHub token (PAT)          |
 
 See each [stage's documentation](Home#stage-reference) for detailed credential setup.

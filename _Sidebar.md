@@ -10,6 +10,7 @@
 
 - [perforce.sync()](Perforce)
 - [git.sync()](Git)
+- [github.version()](GitHub)
 
 ## Build
 
@@ -34,6 +35,7 @@
 - [itch.deploy()](Itch)
 - [gdrive.deploy()](GDrive)
 - [epic.deploy()](Epic)
+- [github.release()](GitHub)
 
 ## Code Review
 
