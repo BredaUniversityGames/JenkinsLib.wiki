@@ -50,7 +50,7 @@ stages {
 
 | Parameter | Default | Description |
 | --- | --- | --- |
-| `GH_CREDENTIALS_ID` | _(empty)_ | Jenkins credential for GitHub token (Secret text) |
+| `GH_CREDENTIALS_ID` | _(empty)_ | Jenkins credential for GitHub (Username with password — can reuse `GIT_CREDENTIALS_ID`) |
 | `GH_VERSION_BUMP` | `patch` | Semver component to increment (`patch`, `minor`, or `major`) |
 
 ### github.release()
@@ -64,30 +64,20 @@ stages {
 
 ## Credential Setup
 
-The `gh` CLI authenticates via the `GH_TOKEN` environment variable. The pipeline sets this from the Jenkins credential automatically.
+The `gh` CLI authenticates via the `GH_TOKEN` environment variable. The pipeline extracts the token from the password field of a **Username with password** credential — the same type used by `git.sync()`.
 
-### Creating a GitHub Token
+### Reusing the git.sync() credential
 
-1. Go to [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new)
-2. Fill in:
-   - **Token name**: e.g., `Jenkins - Releases`
-   - **Expiration**: choose an appropriate period
-   - **Resource owner**: select your organization (e.g., `BredaUniversityGames`)
-3. Under **Repository access**, select **Only select repositories** and pick the target repository
-4. Under **Permissions > Repository permissions**, set:
-   - **Contents**: **Read and write** (required to create releases and tags)
-   - **Metadata**: Read-only (selected by default)
-5. Click **Generate token** and copy it immediately
+If you already have a `GIT_CREDENTIALS_ID` credential configured for `git.sync()`, you can reuse it. Set `GH_CREDENTIALS_ID` to the same credential ID. The token must have **Contents: Read and write** permission (required to create releases and tags).
 
-### Adding the Token to Jenkins
+### Creating a new credential
 
-1. Navigate to your team's folder in Jenkins
-2. **Credentials** > **Add Credentials**
-3. **Kind**: `Secret text`
-4. **Secret**: paste the GitHub token
-5. **ID**: e.g., `github-myproject`
+If you need a separate credential (e.g., with different permissions), follow the [PAT setup instructions in git.sync()](Git#creating-a-fine-grained-personal-access-token-github) with these permissions:
 
-Use this credential ID as the `GH_CREDENTIALS_ID` parameter.
+- **Contents**: **Read and write** (required to create releases and tags)
+- **Metadata**: Read-only (selected by default)
+
+Use the credential ID as the `GH_CREDENTIALS_ID` parameter.
 
 ## How It Works
 
