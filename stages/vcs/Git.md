@@ -70,7 +70,7 @@ GitHub no longer accepts account passwords for Git operations. You need a Person
    - **Resource owner**: select the organization that owns the repository (e.g., `BredaUniversityGames`)
 3. Under **Repository access**, select **Only select repositories** and pick the repository that Jenkins will build
 4. Under **Permissions > Repository permissions**, set:
-   - **Contents**: Read-only (or Read and write if the pipeline needs to push/tag)
+   - **Contents**: Read-only (or Read and write if the pipeline needs to push/tag or create releases with github.release())
    - **Metadata**: Read-only (selected by default)
 5. Click **Generate token**
 6. **Copy the token immediately** — it won't be shown again
