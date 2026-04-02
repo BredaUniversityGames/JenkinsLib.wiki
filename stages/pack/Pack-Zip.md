@@ -33,7 +33,6 @@ stages {
 | --- | --- | --- |
 | `ZIP_SOURCE_DIR` | _(required)_ | Directory to archive. Supports `${PARAM}` placeholders resolved from pipeline parameters |
 | `ZIP_ARCHIVE_NAME` | _(source dir name)_ | Output filename without `.zip` extension. Supports `${PARAM}` placeholders |
-| `ZIP_METHOD` | `7z` | Compression tool: `7z` (requires 7-Zip on agent) or `powershell` |
 
 ## How It Works
 
@@ -49,5 +48,4 @@ The archive is placed in the workspace root so deploy modules like `github.relea
 | Issue | Solution |
 | --- | --- |
 | "source directory does not exist" | Check that the `ZIP_SOURCE_DIR` path is correct and that a build stage ran first |
-| "'7z' is not recognized" | Install 7-Zip on the Jenkins agent, or set `ZIP_METHOD` to `powershell` |
 | `github.release()` can't find the zip | Ensure `GH_RELEASE_ASSETS` glob matches the archive name (default `*.zip` works) |
