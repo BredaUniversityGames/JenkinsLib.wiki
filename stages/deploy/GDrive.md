@@ -32,7 +32,7 @@ stages {
 
 1. Go to [Google Cloud Console](https://console.cloud.google.com/) and sign in with your **BUas Google Workspace** account (Shared Drives require a Workspace account — personal Gmail accounts will not work)
 2. Click the project dropdown at the top of the page (next to "Google Cloud") and click **New Project**
-3. Enter a project name (e.g., `MyGame-Jenkins`), leave **Organization** and **Location** as "No organization", and click **Create** (no billing account is required)
+3. Enter a project name (e.g., `MyGame-Jenkins`), leave **Organization** and **Parent resource** as the default value or choose a valid organization and click **Create**
 4. Make sure your new project is selected in the project dropdown
 
 ### Enabling the Google Drive API
